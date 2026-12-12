@@ -214,3 +214,4 @@ results/
 reports/
 artifacts/
 .DS_Store
+*.mov
