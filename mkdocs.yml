@@ -12,6 +12,9 @@ theme:
 
 markdown_extensions:
   - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path:
+        - .
 plugins:
   - search
   - markdown-exec
