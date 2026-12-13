@@ -1,0 +1,42 @@
+site_name: SunCastPy
+site_description: Puerto Rico weather forecasting Python package
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - pymdownx.superfences
+plugins:
+  - search
+  - markdown-exec
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_source: true
+            show_root_heading: true
+            show_signature_annotations: true
+            members_order: source
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - User Guide:
+      - CLI:
+          - user-guide/cli/cli.md
+          - user-guide/cli/examples.md
+  - Architecture: architecture.md
+  - API Reference:
+      - Overview: api/index.md
+      - Main: api/main.md
+      - API: api/api.md
+      - Models: api/models.md
+      - Utilities: api/utils.md
