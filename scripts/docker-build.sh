@@ -43,6 +43,7 @@ setup_vars(){
     export GIT_COMMIT="${GIT_COMMIT:-$(git rev-parse HEAD)}"
     export BUILD_DATE="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
     export SOURCE_URL="${SOURCE_URL:-https://github.com/$(git config --get remote.origin.url | sed -E 's#.*github.com[:/]##; s#\.git$##')}"
+    export IMAGE_DESCRIPTION="Python weather package for Puerto Rico"
 }
 
 config(){
@@ -61,6 +62,12 @@ push(){
 
 github_action(){
     docker compose -f ${COMPOSE_FILE} build --push
+
+    docker buildx imagetools create \
+        --tag "${IMAGE_NAME}:${VERSION}" \
+        --annotation "index:org.opencontainers.image.description=${IMAGE_DESCRIPTION}" \
+        --annotation "index:org.opencontainers.image.source=${SOURCE_URL}" \
+        "${IMAGE_NAME}:${VERSION}"
 }
 
 usage() {

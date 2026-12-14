@@ -18,7 +18,8 @@
     "autoDocstring.docstringFormat": "google",
     "autoDocstring.startOnNewLine": true,
     "mypy-type-checker.args": [
-        "--ignore-missing-imports=True"
+        "--ignore-missing-imports=True",
+        "--no-incremental"
     ],
     "pylint.enabled": true,
     "python.defaultInterpreterPath": "/home/devuser/.venv/bin/python",

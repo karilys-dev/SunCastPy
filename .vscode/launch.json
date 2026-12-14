@@ -35,5 +35,20 @@
             "console": "integratedTerminal",
             "args": "--flatten --limit=1 --zone='${env:ZONE}' --output=${workspaceFolder}/artifacts/debug/zone"
         },
+        {
+            "name": "Python: Uvicorn App",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "uvicorn",
+            "args": [
+                "SunCastPy.api:app",
+                // "SunCastPy.learning:app",
+                "--reload",
+                "--port",
+                "8000"
+            ],
+            "jinja": true,
+            "justMyCode": true
+        }
     ]
 }
