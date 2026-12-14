@@ -74,7 +74,6 @@ def main(
     Args:
         kwargs (dict): Values required for LocalForecast class
         output (Path): Where will the html pages be saved
-        flatten (bool, optional): Join concurrent time slots.
     """
 
     return report_forecast(

@@ -19,7 +19,21 @@ from SunCastPy.utils.utils import (
 
 # pylint: disable=too-many-instance-attributes,too-many-arguments,too-many-arguments
 class LocalForecast:
-    """Run an API call to NOAA given the coordinates to get the local weather"""
+    """Retrieve local weather data from NOAA. A location is required.
+
+    Attributes:
+        city (str): City or municipality name. Required if
+                `latitude and longitude` are not provided. Defaults to None.
+        latitude (float): Latitude coordinate. Required (along with `longitude`) if
+                `city` is not provided. Defaults to None.
+        longitude (float): Longitude coordinate. Required (along with `latitude`) if
+                `city` is not provided. Defaults to None.
+        flatten (bool): Whether to flatten the forecast data.
+        limit (int): Maximum number of forecast entries.
+
+    Raises:
+        ValueError: If neither city nor both coordinates are provided.
+    """
 
     def __init__(
         self,
@@ -55,7 +69,6 @@ class LocalForecast:
         """Filter the weather by forecast or date
 
         Args:
-            data (LocalForecast): data to group
             group_by (str): [forecast, date]
 
         Returns:
@@ -71,10 +84,6 @@ class LocalForecast:
 
     def group_by_forecast(self) -> dict[str, list[Forecast]]:
         """Group the weather periods by forecast name.
-
-        Args:
-            data (list[ForecastSummary]): Data containing the forecast information
-            flatten (bool, optional): Join concurrent time slots. Defaults to False.
 
         Returns:
             dict: Data with grouped weather forecast names.
