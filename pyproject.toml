@@ -29,6 +29,7 @@ docs = [
     "markdown-exec[ansi]",
     "pymdown-extensions",
     "mkdocs-openapi",
+    'fastapi'
 ]
 
 [project.scripts]
