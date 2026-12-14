@@ -215,3 +215,4 @@ reports/
 artifacts/
 .DS_Store
 *.mov
+docs/openapi.json

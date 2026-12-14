@@ -7,7 +7,13 @@ from SunCastPy.utils.utils import format_date, format_hour
 
 
 class Forecast(BaseModel):
-    """Extract the forecast and rain probability for each time frame"""
+    """Extract the forecast and rain probability for each time frame
+
+    Requires:
+        A single non-empty value from `LocalForecast.periods[n]` obtained from
+        a `LocalForecast` instance. Each entry represents a forecast time frame.
+
+    """
 
     short_forecast: str = Field(alias="shortForecast")
     start_time: datetime = Field(alias="startTime")
@@ -28,7 +34,7 @@ class Forecast(BaseModel):
             data (pydantic): Raw data from input
 
         Returns:
-            data: Formatted to move nested values to top
+            data (pydantic): Formatted to move nested values to top
         """
         pop = data.get("probabilityOfPrecipitation", {})
         data["probability_of_precipitation"] = pop.get("value")

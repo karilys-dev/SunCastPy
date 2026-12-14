@@ -22,6 +22,15 @@ test-robot = [
 ]
 scan = ['semgrep']
 aws = ['fastapi', 'httpx2', 'uvicorn']
+docs = [
+    "mkdocs",
+    "mkdocs-material",
+    "mkdocstrings[python]",
+    "markdown-exec[ansi]",
+    "pymdown-extensions",
+    "mkdocs-openapi",
+    'fastapi'
+]
 
 [project.scripts]
 forecast = "SunCastPy.cli.main:main"
