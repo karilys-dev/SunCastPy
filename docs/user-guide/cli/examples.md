@@ -1,6 +1,6 @@
 # Examples
 
-- All of these reports will get the data for the next 2 days.
+- All of these examples will get the data for the next 2 days.
 
 ## City
 
