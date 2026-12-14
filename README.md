@@ -93,7 +93,7 @@ For developers interested in exploring the API, the following interactive docume
 
 The API provides additional flexibility for integrating forecast data into other applications and workflows.
 
-See the [API documentation](docs/user-guide/api.md) for additional information.
+See the [Python API documentation](https://karilys-dev.github.io/SunCastPy/python-reference/) for additional information.
 
 ## Command-Line Interface (CLI)
 
@@ -101,7 +101,7 @@ SunCastPy includes a command-line interface for retrieving weather forecast info
 
 CLI usage examples and available options will be documented here.
 
-See the [CLI documentation](docs/user-guide/cli.md).
+See the [CLI documentation](https://karilys-dev.github.io/SunCastPy/user-guide/cli/cli/).
 
 ## Development
 
@@ -139,4 +139,4 @@ pytest
 
 ### Project Documentation
 
-Detailed documentation covering installation, configuration, CLI usage, API functionality, and development is available in the [project documentation](docs/index.md).
+Detailed documentation covering installation, configuration, CLI usage, API functionality, and development is available in the [project documentation](https://karilys-dev.github.io/SunCastPy/).
