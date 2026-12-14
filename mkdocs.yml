@@ -18,29 +18,31 @@ markdown_extensions:
 plugins:
   - search
   - markdown-exec
+  - openapi
   - mkdocstrings:
       handlers:
         python:
           paths: [src]
           options:
             docstring_style: google
+            members_order: source
             show_source: true
             show_root_heading: true
             show_signature_annotations: true
-            members_order: source
+            show_if_no_docstring: false
 
 nav:
   - Home: index.md
   - Installation: installation.md
   - User Guide:
+      - Docker: user-guide/docker/docker.md
+      - Web Interface: user-guide/web-interface/web-interface.md
       - CLI:
           - user-guide/cli/cli.md
           - user-guide/cli/examples.md
-      - Docker: user-guide/docker/docker.md
-      - Web Interface: user-guide/web-interface/web-interface.md
-  - API Reference:
-      - Overview: api/index.md
-      - Main: api/main.md
-      - API: api/api.md
-      - Models: api/models.md
-      - Utilities: api/utils.md
+  - Python Package Reference:
+      - Overview: python-reference/index.md
+      - Models: python-reference/models.md
+      - Reports: python-reference/reports.md
+
+  - HTTP API Reference: openapi.json
