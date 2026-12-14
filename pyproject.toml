@@ -7,7 +7,7 @@ name = "SunCastPy"
 dynamic = ["version"]
 description = "Starter app to get weather data."
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 authors = [{ name = "Karilys Collazo", email = "karilys.learn@gmail.com" }]
 dependencies = ["requests", "pydantic", 'jinja2']
 
