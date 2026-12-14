@@ -26,20 +26,22 @@ The application provides a landing page with a list of Puerto Rico municipalitie
 - The easiest way to run SunCastPy is using the published Docker image.
 - Alternatively, SunCastPy can run using python and the cli
 
+
 ### Run with Docker
 
+<!-- --8<-- [start:docker] -->
 #### Requirements
 
 - Docker Engine
 - Internet connectivity to retrieve NWS forecast data
 
-**1. Pull the image**
+#### Pull the image
 
 ```bash
 docker pull ghcr.io/karilys-dev/suncastpy:latest
 ```
 
-**2. Start the container**
+#### Start the container
 
 ```bash
 docker run --rm -d \
@@ -48,7 +50,7 @@ docker run --rm -d \
     ghcr.io/karilys-dev/suncastpy:latest
 ```
 
-**3. Open the application**
+#### Open the application
 
 Navigate to:
 
@@ -56,11 +58,13 @@ Navigate to:
 
 The application is served locally through Uvicorn.
 
-**4. Stop the container**
+#### Stop the container
 
 ```bash
 docker stop suncastpy
 ```
+<!-- --8<-- [end:docker] -->
+<!-- --8<-- [start:web_interface] -->
 
 ## Using the Web Interface
 
@@ -72,8 +76,9 @@ SunCastPy is designed to make accessing weather forecasts straightforward.
 4. Optionally adjust the forecast using the available **Limit** or **Summarize** controls at the top of the page.
 
 The application handles the underlying API requests automatically. Users do not need to know individual API endpoints or construct requests manually.
+<!-- --8<-- [end:web_interface] -->
 
-![SunCastPy Demo](./images/forecast.gif)
+![SunCastPy Demo](./docs/images/forecast.gif)
 
 ## REST API
 
