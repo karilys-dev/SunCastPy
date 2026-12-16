@@ -1,11 +1,12 @@
 import itertools
 import logging
+import re
 from datetime import datetime
 
 import pytest
-
 from SunCastPy.models.NOAA.base_local_forecast import LocalForecast
 from SunCastPy.models.NOAA.forecast import Forecast
+from SunCastPy.report.city import report_forecast
 from SunCastPy.utils.cli_args import GROUP_BY_OPTIONS
 from SunCastPy.utils.utils import format_date
 
@@ -63,6 +64,38 @@ class Test_LocalForecast:
             assert isinstance(grouped[forecast][0], Forecast)
             assert len(grouped[forecast]) == expected[forecast][data_type]
 
+    def test_group_by_dayname_console(self, test_data, caplog):
+        def normalize_output(text: str) -> str:
+            return re.sub(r"[\n\t]", "", re.sub(r"\s+", " ", text)).strip()
+
+        data: LocalForecast = test_data["flattened"]["LocalForecast"]
+        data.forecast = data.limit_forecast(limit=3)
+
+        with caplog.at_level(logging.INFO):
+            report_forecast(data, group_by="date")
+
+        expected = """
+            Sunday 2026-03-22
+            2026-03-22 4:00 pm - 6:00 pm Forecast = Chance Rain Showers  Probability of Precipitation =  60
+            2026-03-22 6:00 pm - 9:00 pm Forecast = Scattered Rain Showers  Probability of Precipitation =  50
+            2026-03-22 9:00 pm - 12:00 am Forecast = Isolated Rain Showers  Probability of Precipitation =  20
+            Monday 2026-03-23
+            2026-03-23 12:00 am - 6:00 am Forecast = Scattered Rain Showers  Probability of Precipitation =  30
+            2026-03-23 6:00 am - 9:00 am Forecast = Scattered Showers And Thunderstorms  Probability of Precipitation =  50
+            2026-03-23 9:00 am - 3:00 pm Forecast = Chance Showers And Thunderstorms  Probability of Precipitation =  60
+            2026-03-23 3:00 pm - 6:00 pm Forecast = Scattered Showers And Thunderstorms  Probability of Precipitation =  50
+            2026-03-23 6:00 pm - 9:00 pm Forecast = Chance Rain Showers  Probability of Precipitation =  55
+            2026-03-23 9:00 pm - 12:00 am Forecast = Chance Rain Showers  Probability of Precipitation =  60
+            Tuesday 2026-03-24
+            2026-03-24 12:00 am - 3:00 am Forecast = Scattered Rain Showers  Probability of Precipitation =  40
+            2026-03-24 3:00 am - 12:00 pm Forecast = Chance Rain Showers  Probability of Precipitation =  60
+            2026-03-24 12:00 pm - 6:00 pm Forecast = Chance Rain Showers  Probability of Precipitation =  70
+            2026-03-24 6:00 pm - 12:00 am Forecast = Scattered Rain Showers  Probability of Precipitation =  40
+        """.strip()  # noqa: E501
+
+        for current, real in zip(caplog.text.splitlines("\n"), expected.splitlines()):
+            assert normalize_output(current).endswith(normalize_output(real))
+
     def test_group_by_dayname(
         self, test_data, mock_datetime_today, today_str, expected_data_group_by_dayname
     ):
@@ -72,6 +105,15 @@ class Test_LocalForecast:
         default_data = test_data["default"]["LocalForecast"]
         grouped_data = data.group_by(group_by="date")
         assert len(grouped_data) == limit
+        for key, val in grouped_data.items():
+            parsed_date = datetime.strptime(key, "%A %Y-%m-%d").date()
+            for prev_dt, curr_dt in zip(val, val[1:]):
+                assert (
+                    prev_dt.start_time <= curr_dt.start_time
+                ), f"Out of order: {prev_dt.start_time} is after {curr_dt.start_time}"
+            for item in val:
+                dt_date = item.start_time.date()
+                assert parsed_date == dt_date, f"Expected {parsed_date}, got {dt_date}"
         assert name_key in grouped_data
         assert isinstance(grouped_data[name_key], list)
         assert isinstance(grouped_data[name_key][0], Forecast)
