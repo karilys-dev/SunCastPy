@@ -8,7 +8,9 @@
 
 ### Summarized
 
-`forecast --city="San Juan" --summarize --limit=2`
+```
+forecast --city="San Juan" --summarize --limit=2
+```
 
 ``` console
 [INFO]  Forecast for San Juan
@@ -24,7 +26,9 @@
 
 ### No Summary
 
-`forecast --city="San Juan" --no-summarize --limit=2`
+```
+forecast --city="San Juan" --no-summarize --limit=2
+```
 
 ``` console
 [INFO]  Forecast for San Juan
@@ -66,9 +70,11 @@
 
 ### Group by date
 
-`forecast --city="San Juan" --summarize --limit=2 --group-by=date`
+```
+forecast --city="San Juan" --summarize --limit=2 --group-by=date
+```
 
-```console
+``` console
 [INFO]  Forecast for San Juan
 [INFO]  Sunday 2026-12-13
 [INFO]  2026-12-13      4:00 pm - 9:00 pm       Forecast = Scattered Rain Showers               Probability of Precipitation =  40
@@ -84,7 +90,9 @@
 
 ### Group by forecast
 
-`forecast --city="San Juan" --summarize --limit=2 --group-by=forecast`
+```
+forecast --city="San Juan" --summarize --limit=2 --group-by=forecast
+```
 
 ``` console
 [INFO]  Forecast for San Juan
@@ -102,9 +110,11 @@
 
 ## Zone
 
-- Save the html report for each zone
+### Save the html report for each zone
 
-`forecast --summarize --limit=2  --zone="San Juan and Vicinity" -o=/tmp/artifacts/sju_zone`
+```
+forecast --summarize --limit=2  --zone="San Juan and Vicinity" -o=/tmp/artifacts/sju_zone
+```
 
 ``` console
 [INFO]  Initiating forecast retrieval for all cities in [San Juan and Vicinity]
@@ -128,13 +138,51 @@
 [INFO]  Created all reports for each city.
 ```
 
+### Show output in console
+```
+forecast --summarize --limit=2 --zone="Southwest" 
+```
+``` console
+[INFO]  Initiating forecast retrieval for all cities in [Southwest]
+[INFO]  Getting forecast for Cabo Rojo
+[INFO]  Getting forecast for Guanica
+[INFO]  Getting forecast for Lajas
+[INFO]  Forecast for Cabo Rojo
+[INFO]  Thursday 2026-12-17
+[INFO]  2026-12-17      3:00 pm - 6:00 pm       Forecast = Sunny                Probability of Precipitation =  0
+[INFO]  2026-12-17      6:00 pm - 12:00 am      Forecast = Mostly Clear         Probability of Precipitation =  0
+[INFO]  Friday 2026-12-18
+[INFO]  2026-12-18      12:00 am - 6:00 am      Forecast = Mostly Clear         Probability of Precipitation =  0
+[INFO]  2026-12-18      6:00 am - 3:00 pm       Forecast = Sunny                Probability of Precipitation =  0
+[INFO]  2026-12-18      3:00 pm - 9:00 pm       Forecast = Isolated Rain Showers                Probability of Precipitation =  10
+[INFO]  2026-12-18      9:00 pm - 12:00 am      Forecast = Mostly Clear         Probability of Precipitation =  0
+[INFO]  Forecast for Guanica
+[INFO]  Thursday 2026-12-17
+[INFO]  2026-12-17      2:00 pm - 6:00 pm       Forecast = Sunny                Probability of Precipitation =  0
+[INFO]  2026-12-17      6:00 pm - 12:00 am      Forecast = Mostly Clear         Probability of Precipitation =  0
+[INFO]  Friday 2026-12-18
+[INFO]  2026-12-18      12:00 am - 6:00 am      Forecast = Mostly Clear         Probability of Precipitation =  0
+[INFO]  2026-12-18      6:00 am - 6:00 pm       Forecast = Sunny                Probability of Precipitation =  0
+[INFO]  2026-12-18      6:00 pm - 12:00 am      Forecast = Mostly Clear         Probability of Precipitation =  0
+[INFO]  Forecast for Lajas
+[INFO]  Thursday 2026-12-17
+[INFO]  2026-12-17      3:00 pm - 6:00 pm       Forecast = Sunny                Probability of Precipitation =  0
+[INFO]  2026-12-17      6:00 pm - 12:00 am      Forecast = Mostly Clear         Probability of Precipitation =  0
+[INFO]  Friday 2026-12-18
+[INFO]  2026-12-18      12:00 am - 6:00 am      Forecast = Mostly Clear         Probability of Precipitation =  0
+[INFO]  2026-12-18      6:00 am - 3:00 pm       Forecast = Sunny                Probability of Precipitation =  0
+[INFO]  2026-12-18      3:00 pm - 9:00 pm       Forecast = Isolated Rain Showers                Probability of Precipitation =  0
+[INFO]  2026-12-18      9:00 pm - 12:00 am      Forecast = Mostly Clear         Probability of Precipitation =  0
+```
 ---
 
 ## Coordinates
 
 - For this example the target city is **Silicon Valley**, which is generally centered around 37.3700° N, -122.0400° W
 
-`forecast --summarize --limit=2  --latitude=37.3700 --longitude=-122.0400`
+```
+forecast --summarize --limit=2  --latitude=37.3700 --longitude=-122.0400
+```
 
 ``` console
 [INFO]  Forecast for Santa Clara Valley Including San Jose
