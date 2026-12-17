@@ -27,7 +27,7 @@ class Forecast(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def flatten_data(cls, data):
+    def summarize_data(cls, data):
         """Function used with pydantic to get value from nested dict
 
         Args:

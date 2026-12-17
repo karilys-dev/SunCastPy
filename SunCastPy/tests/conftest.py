@@ -43,10 +43,10 @@ def _get_sample_data(kwargs):
 
 @pytest.fixture
 def test_data(mock_get_request, mock_city, sju_data, sju_forecast):
-    data = {"expected": {}, "flattened": {}, "default": {}, "city": {}}
+    data = {"expected": {}, "summarized": {}, "default": {}, "city": {}}
 
-    data["default"] = _get_sample_data({"flatten": False})
-    data["flattened"] = _get_sample_data({"flatten": True})
+    data["default"] = _get_sample_data({"summarize": False})
+    data["summarized"] = _get_sample_data({"summarize": True})
     data["city"] = _get_sample_data({"city": "Test"})
     data["limit_3"] = _get_sample_data({"city": "Test", "limit": 3})
     return data
@@ -59,21 +59,21 @@ def expected_data(mock_get_request, mock_city, sju_data, sju_forecast):
     data["Forecast"] = sju_forecast
     data["ForecastFlat"] = EXPECTED_FLATTENED_FORECAST
     data["group_by_dayname"] = {
-        "Sunday 2026-03-22": {"default": 8, "flattened": 3},
-        "Monday 2026-03-23": {"default": 24, "flattened": 6},
-        "Tuesday 2026-03-24": {"default": 24, "flattened": 4},
-        "Wednesday 2026-03-25": {"default": 24, "flattened": 3},
-        "Thursday 2026-03-26": {"default": 24, "flattened": 2},
-        "Friday 2026-03-27": {"default": 24, "flattened": 3},
-        "Saturday 2026-03-28": {"default": 24, "flattened": 3},
-        "Sunday 2026-03-29": {"default": 4, "flattened": 1},
+        "Sunday 2026-03-22": {"default": 8, "summarized": 3},
+        "Monday 2026-03-23": {"default": 24, "summarized": 6},
+        "Tuesday 2026-03-24": {"default": 24, "summarized": 4},
+        "Wednesday 2026-03-25": {"default": 24, "summarized": 3},
+        "Thursday 2026-03-26": {"default": 24, "summarized": 2},
+        "Friday 2026-03-27": {"default": 24, "summarized": 3},
+        "Saturday 2026-03-28": {"default": 24, "summarized": 3},
+        "Sunday 2026-03-29": {"default": 4, "summarized": 1},
     }
     data["group_by_forecast"] = {
-        "Chance Rain Showers": {"default": 29, "flattened": 6},
-        "Scattered Rain Showers": {"default": 70, "flattened": 9},
-        "Isolated Rain Showers": {"default": 3, "flattened": 1},
-        "Scattered Showers And Thunderstorms": {"default": 42, "flattened": 7},
-        "Chance Showers And Thunderstorms": {"default": 12, "flattened": 2},
+        "Chance Rain Showers": {"default": 29, "summarized": 6},
+        "Scattered Rain Showers": {"default": 70, "summarized": 9},
+        "Isolated Rain Showers": {"default": 3, "summarized": 1},
+        "Scattered Showers And Thunderstorms": {"default": 42, "summarized": 7},
+        "Chance Showers And Thunderstorms": {"default": 12, "summarized": 2},
     }
     return data
 
@@ -81,14 +81,14 @@ def expected_data(mock_get_request, mock_city, sju_data, sju_forecast):
 @pytest.fixture
 def expected_data_group_by_dayname():
     return {
-        "Sunday 2026-03-22": {"default": 8, "flattened": 3},
-        "Monday 2026-03-23": {"default": 24, "flattened": 6},
-        "Tuesday 2026-03-24": {"default": 24, "flattened": 4},
-        "Wednesday 2026-03-25": {"default": 24, "flattened": 3},
-        "Thursday 2026-03-26": {"default": 24, "flattened": 2},
-        "Friday 2026-03-27": {"default": 24, "flattened": 3},
-        "Saturday 2026-03-28": {"default": 24, "flattened": 3},
-        "Sunday 2026-03-29": {"default": 4, "flattened": 1},
+        "Sunday 2026-03-22": {"default": 8, "summarized": 3},
+        "Monday 2026-03-23": {"default": 24, "summarized": 6},
+        "Tuesday 2026-03-24": {"default": 24, "summarized": 4},
+        "Wednesday 2026-03-25": {"default": 24, "summarized": 3},
+        "Thursday 2026-03-26": {"default": 24, "summarized": 2},
+        "Friday 2026-03-27": {"default": 24, "summarized": 3},
+        "Saturday 2026-03-28": {"default": 24, "summarized": 3},
+        "Sunday 2026-03-29": {"default": 4, "summarized": 1},
     }
 
 

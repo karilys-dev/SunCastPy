@@ -28,7 +28,8 @@ class LocalForecast:
                 `city` is not provided. Defaults to None.
         longitude (float): Longitude coordinate. Required (along with `latitude`) if
                 `city` is not provided. Defaults to None.
-        flatten (bool): Whether to flatten the forecast data.
+        summarize (bool): Summarize the forecast data by grouping overlapping timeframes
+        without weather changes.
         limit (int): Maximum number of forecast entries.
 
     Raises:
@@ -40,7 +41,7 @@ class LocalForecast:
         latitude: float | None = None,
         longitude: float | None = None,
         city: str | None = None,
-        flatten: bool = False,
+        summarize: bool = False,
         limit: int = 8,
     ) -> None:
         _details: dict[str, dict] = {}
@@ -62,7 +63,7 @@ class LocalForecast:
         self.periods = get_request(_periods)["properties"]["periods"]
         self.forecast: list[Forecast] = [Forecast(**p) for p in self.periods]
         self.forecast = self.limit_forecast(limit=limit)
-        if flatten:
+        if summarize:
             self.forecast = self._summarize_time_slots()
 
     def group_by(self, group_by: str) -> dict[str, list[Forecast]]:
@@ -139,7 +140,7 @@ class LocalForecast:
             data (list[ShortForecast]): Data containing the forecast information
 
         Returns:
-            dict: Data with flattened time periods
+            dict: Data with summarized time periods
         """
         # Start with an empty list to avoid having to check the first element
         result: list[Forecast] = []

@@ -3,23 +3,22 @@ import re
 
 import pytest
 from fastapi.testclient import TestClient
-
 from SunCastPy.api.api import app
 
 logger = logging.getLogger(__name__)
 client = TestClient(app)
 DEFAULTS = {
     "city": "San Juan",
-    "flatten": True,
+    "summarize": True,
     "limit": 1,
 }
 SAMPLE_DAY = "Sunday 2026-03-22"
 
 
 def validate_values(params, expected_data_group_by_dayname, response, response_data):
-    # The count of forecast values changes if its flattened or not
-    if params["flatten"]:
-        count = expected_data_group_by_dayname[SAMPLE_DAY]["flattened"]
+    # The count of forecast values changes if its summarized or not
+    if params["summarize"]:
+        count = expected_data_group_by_dayname[SAMPLE_DAY]["summarized"]
     else:
         count = expected_data_group_by_dayname[SAMPLE_DAY]["default"]
 
@@ -34,7 +33,7 @@ class Test_City_Forecast:
         ("overrides"),
         (
             pytest.param({}, id="default"),
-            pytest.param({"flatten": False}, id="flatten_false"),
+            pytest.param({"summarize": False}, id="summarize_false"),
             pytest.param({"limit": 3}, id="limit_3"),
         ),
     )
@@ -54,7 +53,7 @@ class Test_City_Forecast:
             response = client.get(f"/api/city/{html_city}")
         else:
             response = client.get(
-                f"/api/city/{html_city}?flatten={params['flatten']}&limit={params['limit']}"
+                f"/api/city/{html_city}?summarize={params['summarize']}&limit={params['limit']}"
             )
 
         # Run the command and verify outputs
@@ -80,7 +79,7 @@ class Test_Invalid_Input:
         ),
     )
     def test_exceded_limit(self, mock_city, mock_get_request, url):
-        response = client.get(f"/{url}?flatten={DEFAULTS['flatten']}&limit=10")
+        response = client.get(f"/{url}?summarize={DEFAULTS['summarize']}&limit=10")
 
         assert response.status_code == 422, response.text
 
@@ -99,7 +98,7 @@ class Test_Invalid_Input:
         ),
     )
     def test_invalid_param(self, mock_city, mock_get_request, url):
-        response = client.get(f"/{url}?flatten={DEFAULTS['flatten']}")
+        response = client.get(f"/{url}?summarize={DEFAULTS['summarize']}")
 
         assert response.status_code == 404, response.text
 
@@ -113,7 +112,7 @@ class Test_Zone_Forecast:
         ("overrides"),
         (
             pytest.param({}, id="default"),
-            pytest.param({"flatten": False}, id="flatten_false"),
+            pytest.param({"summarize": False}, id="summarize_false"),
             pytest.param({"limit": 3}, id="limit_3"),
         ),
     )
@@ -138,7 +137,7 @@ class Test_Zone_Forecast:
             response = client.get(f"api/zone/{html_city}")
         else:
             response = client.get(
-                f"api/zone/{html_city}?flatten={params['flatten']}&limit={params['limit']}"
+                f"api/zone/{html_city}?summarize={params['summarize']}&limit={params['limit']}"
             )
 
         # Run the command and verify outputs
