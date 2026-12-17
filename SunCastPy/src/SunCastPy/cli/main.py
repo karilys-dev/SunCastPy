@@ -20,8 +20,6 @@ def main(args=parse_args(), log_level=logging.INFO):
     for arg, val in args.__dict__.items():
         logger.debug(f"{arg}: {val}")
     if args.zone:
-        if not args.output:
-            raise ValueError("Output is required when creating a report for a zone")
         zone_report(
             zone=args.zone,
             output=args.output,

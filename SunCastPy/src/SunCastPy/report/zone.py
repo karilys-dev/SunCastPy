@@ -5,6 +5,7 @@ from pathlib import Path
 
 from SunCastPy.data.zones_url import SJU_ZONES_GROUPED
 from SunCastPy.models.NOAA.base_local_forecast import LocalForecast
+from SunCastPy.utils.current_weather import print_current_weather
 from SunCastPy.utils.export_file import export_html
 from SunCastPy.utils.html_renderer import render_html, render_index
 from SunCastPy.utils.utils import verify_list_options
@@ -79,4 +80,9 @@ def main(zone: str, output: Path, summarize: bool, limit: int) -> None:
         summarize=summarize,
         limit=limit,
     )
-    create_html_multi_city(data=forecast_data, output_dir=output)
+    if not output:
+        for city, city_data in forecast_data.items():
+            logger.info(f"Forecast for {city}")
+            print_current_weather(current_weather=city_data)
+    else:
+        create_html_multi_city(data=forecast_data, output_dir=output)
