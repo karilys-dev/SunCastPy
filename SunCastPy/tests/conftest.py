@@ -8,7 +8,6 @@ from pathlib import Path
 import pytest
 from data.expected_forecast_flat import EXPECTED_FLATTENED_FORECAST
 from data.grouped_url import MOCK_GROUPED_URL
-
 from SunCastPy.models.NOAA.base_local_forecast import LocalForecast
 from SunCastPy.utils.logging_config import setup_logging
 from SunCastPy.utils.utils import format_date
@@ -90,6 +89,65 @@ def expected_data_group_by_dayname():
         "Friday 2026-03-27": {"default": 24, "flattened": 3},
         "Saturday 2026-03-28": {"default": 24, "flattened": 3},
         "Sunday 2026-03-29": {"default": 4, "flattened": 1},
+    }
+
+
+@pytest.fixture
+def expected_data_group_by_console():
+    return {
+        "date": """
+            Sunday 2026-03-22
+            2026-03-22 4:00 pm - 6:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  60
+            2026-03-22 6:00 pm - 9:00 pm Forecast = Scattered Rain Showers Probability of Precipitation =  50
+            2026-03-22 9:00 pm - 12:00 am Forecast = Isolated Rain Showers Probability of Precipitation =  20
+            Monday 2026-03-23
+            2026-03-23 12:00 am - 6:00 am Forecast = Scattered Rain Showers Probability of Precipitation =  30
+            2026-03-23 6:00 am - 9:00 am Forecast = Scattered Showers And Thunderstorms Probability of Precipitation =  50
+            2026-03-23 9:00 am - 3:00 pm Forecast = Chance Showers And Thunderstorms Probability of Precipitation =  60
+            2026-03-23 3:00 pm - 6:00 pm Forecast = Scattered Showers And Thunderstorms Probability of Precipitation =  50
+            2026-03-23 6:00 pm - 9:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  55
+            2026-03-23 9:00 pm - 12:00 am Forecast = Chance Rain Showers Probability of Precipitation =  60
+            Tuesday 2026-03-24
+            2026-03-24 12:00 am - 3:00 am Forecast = Scattered Rain Showers Probability of Precipitation =  40
+            2026-03-24 3:00 am - 12:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  60
+            2026-03-24 12:00 pm - 6:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  70
+            2026-03-24 6:00 pm - 12:00 am Forecast = Scattered Rain Showers Probability of Precipitation =  40
+        """.strip(),  # noqa: E501
+        "forecast": """
+            Chance Rain Showers
+            2026-03-22 4:00 pm - 6:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  60
+            2026-03-23 6:00 pm - 9:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  55
+            2026-03-23 9:00 pm - 12:00 am Forecast = Chance Rain Showers Probability of Precipitation =  60
+            2026-03-24 3:00 am - 12:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  60
+            2026-03-24 12:00 pm - 6:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  70
+            Scattered Rain Showers
+            2026-03-22 6:00 pm - 9:00 pm Forecast = Scattered Rain Showers Probability of Precipitation =  50
+            2026-03-23 12:00 am - 6:00 am Forecast = Scattered Rain Showers Probability of Precipitation =  30
+            2026-03-24 12:00 am - 3:00 am Forecast = Scattered Rain Showers Probability of Precipitation =  40
+            2026-03-24 6:00 pm - 12:00 am Forecast = Scattered Rain Showers Probability of Precipitation =  40
+            Isolated Rain Showers
+            2026-03-22 9:00 pm - 12:00 am Forecast = Isolated Rain Showers Probability of Precipitation =  20
+            Scattered Showers And Thunderstorms
+            2026-03-23 6:00 am - 9:00 am Forecast = Scattered Showers And Thunderstorms Probability of Precipitation =  50
+            2026-03-23 3:00 pm - 6:00 pm Forecast = Scattered Showers And Thunderstorms Probability of Precipitation =  50
+            Chance Showers And Thunderstorms
+            2026-03-23 9:00 am - 3:00 pm Forecast = Chance Showers And Thunderstorms Probability of Precipitation =  60
+        """.strip(),  # noqa: E501
+        None: """
+        2026-03-22 4:00 pm - 6:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  60
+        2026-03-22 6:00 pm - 9:00 pm Forecast = Scattered Rain Showers Probability of Precipitation =  50
+        2026-03-22 9:00 pm - 12:00 am Forecast = Isolated Rain Showers Probability of Precipitation =  20
+        2026-03-23 12:00 am - 6:00 am Forecast = Scattered Rain Showers Probability of Precipitation =  30
+        2026-03-23 6:00 am - 9:00 am Forecast = Scattered Showers And Thunderstorms Probability of Precipitation =  50
+        2026-03-23 9:00 am - 3:00 pm Forecast = Chance Showers And Thunderstorms Probability of Precipitation =  60
+        2026-03-23 3:00 pm - 6:00 pm Forecast = Scattered Showers And Thunderstorms Probability of Precipitation =  50
+        2026-03-23 6:00 pm - 9:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  55
+        2026-03-23 9:00 pm - 12:00 am Forecast = Chance Rain Showers Probability of Precipitation =  60
+        2026-03-24 12:00 am - 3:00 am Forecast = Scattered Rain Showers Probability of Precipitation =  40
+        2026-03-24 3:00 am - 12:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  60
+        2026-03-24 12:00 pm - 6:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  70
+        2026-03-24 6:00 pm - 12:00 am Forecast = Scattered Rain Showers Probability of Precipitation =  40
+        """.strip(),  # noqa: E501
     }
 
 

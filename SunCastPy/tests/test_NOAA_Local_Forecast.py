@@ -64,37 +64,29 @@ class Test_LocalForecast:
             assert isinstance(grouped[forecast][0], Forecast)
             assert len(grouped[forecast]) == expected[forecast][data_type]
 
-    def test_group_by_dayname_console(self, test_data, caplog):
+    @pytest.mark.parametrize("test_name", ("date", "forecast", None))
+    def test_console_group_by(
+        self, test_data, caplog, expected_data_group_by_console, test_name
+    ):
         def normalize_output(text: str) -> str:
             return re.sub(r"[\n\t]", "", re.sub(r"\s+", " ", text)).strip()
 
+        # Generate test console output
         data: LocalForecast = test_data["flattened"]["LocalForecast"]
         data.forecast = data.limit_forecast(limit=3)
-
         with caplog.at_level(logging.INFO):
-            report_forecast(data, group_by="date")
+            report_forecast(data, group_by=test_name)
 
-        expected = """
-            Sunday 2026-03-22
-            2026-03-22 4:00 pm - 6:00 pm Forecast = Chance Rain Showers  Probability of Precipitation =  60
-            2026-03-22 6:00 pm - 9:00 pm Forecast = Scattered Rain Showers  Probability of Precipitation =  50
-            2026-03-22 9:00 pm - 12:00 am Forecast = Isolated Rain Showers  Probability of Precipitation =  20
-            Monday 2026-03-23
-            2026-03-23 12:00 am - 6:00 am Forecast = Scattered Rain Showers  Probability of Precipitation =  30
-            2026-03-23 6:00 am - 9:00 am Forecast = Scattered Showers And Thunderstorms  Probability of Precipitation =  50
-            2026-03-23 9:00 am - 3:00 pm Forecast = Chance Showers And Thunderstorms  Probability of Precipitation =  60
-            2026-03-23 3:00 pm - 6:00 pm Forecast = Scattered Showers And Thunderstorms  Probability of Precipitation =  50
-            2026-03-23 6:00 pm - 9:00 pm Forecast = Chance Rain Showers  Probability of Precipitation =  55
-            2026-03-23 9:00 pm - 12:00 am Forecast = Chance Rain Showers  Probability of Precipitation =  60
-            Tuesday 2026-03-24
-            2026-03-24 12:00 am - 3:00 am Forecast = Scattered Rain Showers  Probability of Precipitation =  40
-            2026-03-24 3:00 am - 12:00 pm Forecast = Chance Rain Showers  Probability of Precipitation =  60
-            2026-03-24 12:00 pm - 6:00 pm Forecast = Chance Rain Showers  Probability of Precipitation =  70
-            2026-03-24 6:00 pm - 12:00 am Forecast = Scattered Rain Showers  Probability of Precipitation =  40
-        """.strip()  # noqa: E501
+        # Convert values to lists to compare
+        expected = expected_data_group_by_console[test_name].splitlines()
+        console = caplog.text.splitlines("\n")
 
-        for current, real in zip(caplog.text.splitlines("\n"), expected.splitlines()):
-            assert normalize_output(current).endswith(normalize_output(real))
+        # Test the values
+        assert len(expected) == len(console), "Expected output length was not the same."
+        for current, real in zip(console, expected):
+            assert normalize_output(current).endswith(
+                normalize_output(real)
+            ), f"Console output [{current}] did not contain expected output {real}."
 
     def test_group_by_dayname(
         self, test_data, mock_datetime_today, today_str, expected_data_group_by_dayname
