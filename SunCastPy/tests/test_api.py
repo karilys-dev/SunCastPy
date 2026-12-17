@@ -102,7 +102,9 @@ class Test_Invalid_Input:
 
         assert response.status_code == 404, response.text
 
-        expected_pattern = r"^Invalid zone 'unknown'\. Valid zones: Test( Zone)?\.$"
+        expected_pattern = (
+            r"^Invalid zone 'unknown'\. Valid zones: Test( Zone)?(, Second)?\.$"
+        )
 
         assert re.search(expected_pattern, response.json()["detail"])
 
