@@ -7,6 +7,7 @@ import pytest
 from SunCastPy.models.NOAA.base_local_forecast import LocalForecast
 from SunCastPy.models.NOAA.forecast import Forecast
 from SunCastPy.report.city import report_forecast
+from SunCastPy.report.zone import main as zone_report
 from SunCastPy.utils.cli_args import GROUP_BY_OPTIONS
 from SunCastPy.utils.utils import format_date
 
@@ -166,3 +167,26 @@ class Test_Forecast:
         else:
             value = expected_data[dict_key]
         assert value == getattr(class_data, param_name)
+
+
+class Test_Console_Output:
+    def test_console_zone(self, test_data, caplog, expected_data_group_by_console):
+        def normalize_output(text: str) -> str:
+            return re.sub(r"[\n\t]", "", re.sub(r"\s+", " ", text)).strip()
+
+        # Generate test console output
+        data: LocalForecast = test_data["summarized"]["LocalForecast"]
+        data.forecast = data.limit_forecast(limit=3)
+        with caplog.at_level(logging.INFO):
+            zone_report(zone="Test Zone", output=None, summarize=True, limit=2)
+
+        # Convert values to lists to compare
+        console = caplog.text.splitlines("\n")
+        expected = expected_data_group_by_console["Zone"].splitlines()
+
+        # Test the values
+        assert len(expected) == len(console), "Expected output length was not the same."
+        for current, real in zip(console, expected):
+            assert normalize_output(current).endswith(
+                normalize_output(real)
+            ), f"Console output [{current}] did not contain expected output {real}."

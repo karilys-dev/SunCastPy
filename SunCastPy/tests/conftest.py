@@ -148,6 +148,35 @@ def expected_data_group_by_console():
         2026-03-24 12:00 pm - 6:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  70
         2026-03-24 6:00 pm - 12:00 am Forecast = Scattered Rain Showers Probability of Precipitation =  40
         """.strip(),  # noqa: E501
+        "Zone": """
+        Initiating forecast retrieval for all cities in [Test Zone]
+        Getting forecast for Test
+        Getting forecast for Second
+        Forecast for Test
+        Sunday 2026-03-22
+        2026-03-22 4:00 pm - 6:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  60
+        2026-03-22 6:00 pm - 9:00 pm Forecast = Scattered Rain Showers Probability of Precipitation =  50
+        2026-03-22 9:00 pm - 12:00 am Forecast = Isolated Rain Showers Probability of Precipitation =  20
+        Monday 2026-03-23
+        2026-03-23 12:00 am - 6:00 am Forecast = Scattered Rain Showers Probability of Precipitation =  30
+        2026-03-23 6:00 am - 9:00 am Forecast = Scattered Showers And Thunderstorms Probability of Precipitation =  50
+        2026-03-23 9:00 am - 3:00 pm Forecast = Chance Showers And Thunderstorms Probability of Precipitation =  60
+        2026-03-23 3:00 pm - 6:00 pm Forecast = Scattered Showers And Thunderstorms Probability of Precipitation =  50
+        2026-03-23 6:00 pm - 9:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  55
+        2026-03-23 9:00 pm - 12:00 am Forecast = Chance Rain Showers Probability of Precipitation =  60
+        Forecast for Second
+        Sunday 2026-03-22
+        2026-03-22 4:00 pm - 6:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  60
+        2026-03-22 6:00 pm - 9:00 pm Forecast = Scattered Rain Showers Probability of Precipitation =  50
+        2026-03-22 9:00 pm - 12:00 am Forecast = Isolated Rain Showers Probability of Precipitation =  20
+        Monday 2026-03-23
+        2026-03-23 12:00 am - 6:00 am Forecast = Scattered Rain Showers Probability of Precipitation =  30
+        2026-03-23 6:00 am - 9:00 am Forecast = Scattered Showers And Thunderstorms Probability of Precipitation =  50
+        2026-03-23 9:00 am - 3:00 pm Forecast = Chance Showers And Thunderstorms Probability of Precipitation =  60
+        2026-03-23 3:00 pm - 6:00 pm Forecast = Scattered Showers And Thunderstorms Probability of Precipitation =  50
+        2026-03-23 6:00 pm - 9:00 pm Forecast = Chance Rain Showers Probability of Precipitation =  55
+        2026-03-23 9:00 pm - 12:00 am Forecast = Chance Rain Showers Probability of Precipitation =  60
+        """.strip(),  # noqa: E501
     }
 
 
@@ -159,11 +188,17 @@ def mock_city(monkeypatch, sju_data):
             "longitude": 0,
             "url": sju_data["properties"]["forecastHourly"],
             "forecastZone": sju_data["properties"]["forecastZone"],
-        }
+        },
+        "Second": {
+            "latitude": 0,
+            "longitude": 0,
+            "url": sju_data["properties"]["forecastHourly"],
+            "forecastZone": sju_data["properties"]["forecastZone"],
+        },
     }
     fake_zone = {
         "Test Zone": {
-            "cities": ["Test"],
+            "cities": list(fake_city.keys()),
             "url": fake_city["Test"]["forecastZone"],
             "location": "Test",
         }
