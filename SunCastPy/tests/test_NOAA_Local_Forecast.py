@@ -1,11 +1,12 @@
 import itertools
 import logging
+import re
 from datetime import datetime
 
 import pytest
-
 from SunCastPy.models.NOAA.base_local_forecast import LocalForecast
 from SunCastPy.models.NOAA.forecast import Forecast
+from SunCastPy.report.city import report_forecast
 from SunCastPy.utils.cli_args import GROUP_BY_OPTIONS
 from SunCastPy.utils.utils import format_date
 
@@ -63,6 +64,30 @@ class Test_LocalForecast:
             assert isinstance(grouped[forecast][0], Forecast)
             assert len(grouped[forecast]) == expected[forecast][data_type]
 
+    @pytest.mark.parametrize("test_name", ("date", "forecast", None))
+    def test_console_group_by(
+        self, test_data, caplog, expected_data_group_by_console, test_name
+    ):
+        def normalize_output(text: str) -> str:
+            return re.sub(r"[\n\t]", "", re.sub(r"\s+", " ", text)).strip()
+
+        # Generate test console output
+        data: LocalForecast = test_data["flattened"]["LocalForecast"]
+        data.forecast = data.limit_forecast(limit=3)
+        with caplog.at_level(logging.INFO):
+            report_forecast(data, group_by=test_name)
+
+        # Convert values to lists to compare
+        expected = expected_data_group_by_console[test_name].splitlines()
+        console = caplog.text.splitlines("\n")
+
+        # Test the values
+        assert len(expected) == len(console), "Expected output length was not the same."
+        for current, real in zip(console, expected):
+            assert normalize_output(current).endswith(
+                normalize_output(real)
+            ), f"Console output [{current}] did not contain expected output {real}."
+
     def test_group_by_dayname(
         self, test_data, mock_datetime_today, today_str, expected_data_group_by_dayname
     ):
@@ -72,6 +97,15 @@ class Test_LocalForecast:
         default_data = test_data["default"]["LocalForecast"]
         grouped_data = data.group_by(group_by="date")
         assert len(grouped_data) == limit
+        for key, val in grouped_data.items():
+            parsed_date = datetime.strptime(key, "%A %Y-%m-%d").date()
+            for prev_dt, curr_dt in zip(val, val[1:]):
+                assert (
+                    prev_dt.start_time <= curr_dt.start_time
+                ), f"Out of order: {prev_dt.start_time} is after {curr_dt.start_time}"
+            for item in val:
+                dt_date = item.start_time.date()
+                assert parsed_date == dt_date, f"Expected {parsed_date}, got {dt_date}"
         assert name_key in grouped_data
         assert isinstance(grouped_data[name_key], list)
         assert isinstance(grouped_data[name_key][0], Forecast)

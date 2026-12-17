@@ -2,7 +2,6 @@
 
 from collections import defaultdict
 from datetime import datetime, time, timedelta
-from SunCastPy.utils.utils import verify_list_options
 
 from SunCastPy.data.zones_url import SJU_ZONES
 from SunCastPy.models.NOAA.forecast import Forecast
@@ -14,6 +13,7 @@ from SunCastPy.utils.utils import (
     get_hourly_forecast_url,
     get_hourly_forecast_zone_url,
     get_request,
+    verify_list_options,
 )
 
 

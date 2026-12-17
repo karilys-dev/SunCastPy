@@ -57,9 +57,11 @@ def report_forecast(
         else:
             return html
 
-    else:  # skipped: reason covered test_current_weather.py::test_print_LocalForecast
-        if group_by:
-            print_current_weather(data.group_by(group_by))
+    elif (
+        group_by
+    ):  # skipped: reason covered test_current_weather.py::test_print_LocalForecast
+        print_current_weather(data.group_by(group_by))
+    else:
         print_current_weather(current_weather=data)
 
 
