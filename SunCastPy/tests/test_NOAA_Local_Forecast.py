@@ -31,8 +31,8 @@ class Test_LocalForecast:
                 assert isinstance(getattr(data, attribute), list)
                 assert isinstance(getattr(data, attribute)[0], dict)
 
-    def test_flattened_data(self, test_data, expected_data):
-        result: list[Forecast] = test_data["flattened"]["Forecast"]
+    def test_summarized_data(self, test_data, expected_data):
+        result: list[Forecast] = test_data["summarized"]["Forecast"]
         expected_data = expected_data["ForecastFlat"]
 
         for index, expected in enumerate(expected_data):
@@ -51,7 +51,7 @@ class Test_LocalForecast:
         ("data_type"),
         (
             pytest.param("default", id="default_output"),
-            pytest.param("flattened", id="flattened_output"),
+            pytest.param("summarized", id="summarized_output"),
         ),
     )
     def test_group_by_forecast(self, test_data, data_type, expected_data):
@@ -72,7 +72,7 @@ class Test_LocalForecast:
             return re.sub(r"[\n\t]", "", re.sub(r"\s+", " ", text)).strip()
 
         # Generate test console output
-        data: LocalForecast = test_data["flattened"]["LocalForecast"]
+        data: LocalForecast = test_data["summarized"]["LocalForecast"]
         data.forecast = data.limit_forecast(limit=3)
         with caplog.at_level(logging.INFO):
             report_forecast(data, group_by=test_name)

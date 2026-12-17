@@ -23,7 +23,10 @@ def main(args=parse_args(), log_level=logging.INFO):
         if not args.output:
             raise ValueError("Output is required when creating a report for a zone")
         zone_report(
-            zone=args.zone, output=args.output, flatten=args.flatten, limit=args.limit
+            zone=args.zone,
+            output=args.output,
+            summarize=args.summarize,
+            limit=args.limit,
         )
     else:
         # City or coordinates
@@ -35,7 +38,7 @@ def main(args=parse_args(), log_level=logging.INFO):
                 "latitude": args.latitude,
                 "longitude": args.longitude,
                 "city": args.city,
-                "flatten": args.flatten,
+                "summarize": args.summarize,
             },
         )
 

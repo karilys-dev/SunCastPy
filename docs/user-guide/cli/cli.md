@@ -28,7 +28,7 @@ The python package supports getting the weather by one of three methods
 ## Optional Customizations
 
 - These are supported by any of the [methods](#methods) that gets the weather.
-  - --flatten, --no-flatten
+  - --summarize, --no-summarize
   - --group-by, -g {forecast,date}
   - --limit {1,2,3,4,5,6,7}
   - --output

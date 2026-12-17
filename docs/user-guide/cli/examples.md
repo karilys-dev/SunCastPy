@@ -8,7 +8,7 @@
 
 ### Summarized
 
-`forecast --city="San Juan" --flatten --limit=2`
+`forecast --city="San Juan" --summarize --limit=2`
 
 ``` console
 [INFO]  Forecast for San Juan
@@ -24,7 +24,7 @@
 
 ### No Summary
 
-`forecast --city="San Juan" --no-flatten --limit=2`
+`forecast --city="San Juan" --no-summarize --limit=2`
 
 ``` console
 [INFO]  Forecast for San Juan
@@ -66,7 +66,7 @@
 
 ### Group by date
 
-`forecast --city="San Juan" --flatten --limit=2 --group-by=date`
+`forecast --city="San Juan" --summarize --limit=2 --group-by=date`
 
 ```console
 [INFO]  Forecast for San Juan
@@ -78,19 +78,13 @@
 [INFO]  2026-12-14      6:00 am - 9:00 am       Forecast = Scattered Rain Showers               Probability of Precipitation =  30
 [INFO]  2026-12-14      9:00 am - 3:00 pm       Forecast = Isolated Rain Showers                Probability of Precipitation =  20
 [INFO]  2026-12-14      3:00 pm - 12:00 am      Forecast = Scattered Rain Showers               Probability of Precipitation =  30
-[INFO]  2026-12-13      4:00 pm - 9:00 pm       Forecast = Scattered Rain Showers               Probability of Precipitation =  40
-[INFO]  2026-12-13      9:00 pm - 12:00 am      Forecast = Scattered Rain Showers               Probability of Precipitation =  50
-[INFO]  2026-12-14      12:00 am - 6:00 am      Forecast = Scattered Rain Showers               Probability of Precipitation =  40
-[INFO]  2026-12-14      6:00 am - 9:00 am       Forecast = Scattered Rain Showers               Probability of Precipitation =  30
-[INFO]  2026-12-14      9:00 am - 3:00 pm       Forecast = Isolated Rain Showers                Probability of Precipitation =  20
-[INFO]  2026-12-14      3:00 pm - 12:00 am      Forecast = Scattered Rain Showers               Probability of Precipitation =  30
 ```
 
 ---
 
 ### Group by forecast
 
-`forecast --city="San Juan" --flatten --limit=2 --group-by=forecast`
+`forecast --city="San Juan" --summarize --limit=2 --group-by=forecast`
 
 ``` console
 [INFO]  Forecast for San Juan
@@ -102,12 +96,6 @@
 [INFO]  2026-12-14      3:00 pm - 12:00 am      Forecast = Scattered Rain Showers               Probability of Precipitation =  30
 [INFO]  Isolated Rain Showers
 [INFO]  2026-12-14      9:00 am - 3:00 pm       Forecast = Isolated Rain Showers                Probability of Precipitation =  20
-[INFO]  2026-12-13      4:00 pm - 9:00 pm       Forecast = Scattered Rain Showers               Probability of Precipitation =  40
-[INFO]  2026-12-13      9:00 pm - 12:00 am      Forecast = Scattered Rain Showers               Probability of Precipitation =  50
-[INFO]  2026-12-14      12:00 am - 6:00 am      Forecast = Scattered Rain Showers               Probability of Precipitation =  40
-[INFO]  2026-12-14      6:00 am - 9:00 am       Forecast = Scattered Rain Showers               Probability of Precipitation =  30
-[INFO]  2026-12-14      9:00 am - 3:00 pm       Forecast = Isolated Rain Showers                Probability of Precipitation =  20
-[INFO]  2026-12-14      3:00 pm - 12:00 am      Forecast = Scattered Rain Showers               Probability of Precipitation =  30
 ```
 
 ---
@@ -116,7 +104,7 @@
 
 - Save the html report for each zone
 
-`forecast --flatten --limit=2  --zone="San Juan and Vicinity" -o=/tmp/artifacts/sju_zone`
+`forecast --summarize --limit=2  --zone="San Juan and Vicinity" -o=/tmp/artifacts/sju_zone`
 
 ``` console
 [INFO]  Initiating forecast retrieval for all cities in [San Juan and Vicinity]
@@ -146,7 +134,7 @@
 
 - For this example the target city is **Silicon Valley**, which is generally centered around 37.3700° N, -122.0400° W
 
-`forecast --flatten --limit=2  --latitude=37.3700 --longitude=-122.0400`
+`forecast --summarize --limit=2  --latitude=37.3700 --longitude=-122.0400`
 
 ``` console
 [INFO]  Forecast for Santa Clara Valley Including San Jose

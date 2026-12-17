@@ -2,7 +2,6 @@
 from datetime import datetime
 
 import pytest
-
 from SunCastPy.models.NOAA.base_local_forecast import LocalForecast
 from SunCastPy.models.NOAA.forecast import Forecast
 from SunCastPy.models.NOAA.weekly_forecast import WeeklyForecast
@@ -14,7 +13,7 @@ class Test_weekly_forecast:
         ("data_type"),
         (
             pytest.param("default", id="default_output"),
-            pytest.param("flattened", id="flattened_output"),
+            pytest.param("summarized", id="summarized_output"),
         ),
     )
     def test_weekly_forecast_object(

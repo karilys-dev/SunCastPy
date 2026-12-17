@@ -52,7 +52,7 @@ def weather_parser() -> argparse.ArgumentParser:
     )
 
     parser.add_argument(
-        "--flatten",
+        "--summarize",
         action=argparse.BooleanOptionalAction,
         default=True,
         help="Flatten the output structure (flag, defaults to True)",

@@ -14,14 +14,14 @@ logger = logging.getLogger(__name__)
 
 def get_forecast_all_cities_in_zone(
     zone_name: str,
-    flatten: bool,
+    summarize: bool,
     limit: int,
 ) -> dict[str, LocalForecast]:  # skipped: reason covered in robot framework
     """Given a zone name get the forecast for all of the corresponding cities
 
     Args:
         zone_name (str): Name of the zone
-        flatten (bool): Group the timeframes when the values are similar
+        summarize (bool): Group the timeframes when the values are similar
         limit (int): limit of days to show
 
     Returns:
@@ -34,7 +34,7 @@ def get_forecast_all_cities_in_zone(
         logger.info(f"Getting forecast for {city}")
         current_data = LocalForecast(
             city=city,
-            flatten=flatten,
+            summarize=summarize,
             limit=limit,
         )
         forecast_cities[city] = current_data.group_by("date")
@@ -65,18 +65,18 @@ def create_html_multi_city(
     logger.info("Created all reports for each city.")
 
 
-def main(zone: str, output: Path, flatten: bool, limit: int) -> None:
+def main(zone: str, output: Path, summarize: bool, limit: int) -> None:
     """Create the report for the zone
 
     Args:
         zone (str): Name of the zone
         output (Path): Where will the html pages be saved
-        flatten (bool, optional): Join concurrent time slots.
+        summarize (bool, optional): Join concurrent time slots.
         limit (int): limit of days to show
     """
     forecast_data = get_forecast_all_cities_in_zone(
         zone_name=zone,
-        flatten=flatten,
+        summarize=summarize,
         limit=limit,
     )
     create_html_multi_city(data=forecast_data, output_dir=output)

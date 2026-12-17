@@ -15,14 +15,14 @@ ${OUTPUT_DIR}               NONE
 ...                         date
 ...                         --city
 ...                         ${DEFAULT_CITY}
-...                         --flatten
+...                         --summarize
 
 @{CLI_ARGS_NO_FLATTEN}
 ...                         --group-by
 ...                         date
 ...                         --city
 ...                         ${DEFAULT_CITY}
-...                         --no-flatten
+...                         --no-summarize
 
 @{EXPECTED_FILES}
 ...                         ${DEFAULT_HTML_FILE}
@@ -30,16 +30,16 @@ ${OUTPUT_DIR}               NONE
 
 *** Test Cases ***
 Verify Report Creation With Flatten Parameter
-    Log    message=Running command with flatten    level=INFO
+    Log    message=Running command with summarize    level=INFO
     Browser Setup    @{CLI_ARGS}
     Single Forecast Report    @{EXPECTED_FILES}
-    ${rows_flattened}=    Get Forecast Row Count    file=${OUTPUT_DIR}/${DEFAULT_HTML_FILE}
+    ${rows_summarized}=    Get Forecast Row Count    file=${OUTPUT_DIR}/${DEFAULT_HTML_FILE}
     Remove File    path=${OUTPUT_DIR}/${DEFAULT_HTML_FILE}
 
-    Log    message=Running command with no-flatten    level=INFO
+    Log    message=Running command with no-summarize    level=INFO
     Generate Forecast Site
     ...    ${OUTPUT_DIR}
     ...    @{CLI_ARGS_NO_FLATTEN}
     Single Forecast Report    ${OUTPUT_DIR}/${DEFAULT_HTML_FILE}
-    ${rows_not_flattened}=    Get Forecast Row Count    file=${OUTPUT_DIR}/index.html
-    Should Be True    ${rows_flattened} < ${rows_not_flattened}
+    ${rows_not_summarized}=    Get Forecast Row Count    file=${OUTPUT_DIR}/index.html
+    Should Be True    ${rows_summarized} < ${rows_not_summarized}

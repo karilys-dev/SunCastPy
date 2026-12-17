@@ -8,7 +8,6 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette import status
-
 from SunCastPy.data.zones_url import SJU_ZONES
 from SunCastPy.report.city import get_city_forecast as city_forecast
 from SunCastPy.report.zone import get_forecast_all_cities_in_zone as zone_report
@@ -28,7 +27,7 @@ app.mount(
 @app.get("/api/city/{city}", status_code=status.HTTP_200_OK)
 def forecast_city(
     city: str = Path(min_length=3, max_length=12),
-    flatten: bool = Query(default=True),
+    summarize: bool = Query(default=True),
     limit: int = Query(ge=1, le=7, default=1),
 ):
     """
@@ -40,7 +39,7 @@ def forecast_city(
             city_forecast(
                 {
                     "city": city,
-                    "flatten": flatten,
+                    "summarize": summarize,
                     "limit": limit,
                 }
             )
@@ -55,7 +54,7 @@ def forecast_city(
 @app.get("/api/zone/{zone_name}", status_code=status.HTTP_200_OK)
 def forecast_zone(
     zone_name: str = Path(min_length=3, max_length=50),
-    flatten: bool = Query(default=True),
+    summarize: bool = Query(default=True),
     limit: int = Query(ge=1, le=7, default=1),
 ):
     """
@@ -63,7 +62,7 @@ def forecast_zone(
     """
 
     try:
-        return zone_report(zone_name, flatten, limit)
+        return zone_report(zone_name, summarize, limit)
 
     except Exception as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
@@ -84,7 +83,7 @@ def report_city(
         data = city_forecast(
             kwargs={
                 "city": city,
-                "flatten": summarize,
+                "summarize": summarize,
                 "limit": limit,
             }
         )
