@@ -23,6 +23,7 @@ def main(args=parse_args(), log_level=logging.INFO):
         zone_report(
             zone=args.zone,
             output=args.output,
+            formatter=args.formatter,
             summarize=args.summarize,
             limit=args.limit,
         )
@@ -30,6 +31,7 @@ def main(args=parse_args(), log_level=logging.INFO):
         # City or coordinates
         city_report(
             output=args.output,
+            # formatter=args.formatter,
             group_by=args.group_by,
             kwargs={
                 "limit": args.limit,

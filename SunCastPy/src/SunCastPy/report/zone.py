@@ -5,8 +5,10 @@ from pathlib import Path
 
 from SunCastPy.data.zones_url import SJU_ZONES_GROUPED
 from SunCastPy.models.NOAA.base_local_forecast import LocalForecast
+from SunCastPy.models.NOAA.forecast import Forecast
+from SunCastPy.models.NOAA.weekly_forecast import weekly_to_dict
 from SunCastPy.utils.current_weather import print_current_weather
-from SunCastPy.utils.export_file import export_html
+from SunCastPy.utils.export_file import export_html, export_json
 from SunCastPy.utils.html_renderer import render_html, render_index
 from SunCastPy.utils.utils import verify_list_options
 
@@ -17,7 +19,7 @@ def get_forecast_all_cities_in_zone(
     zone_name: str,
     summarize: bool,
     limit: int,
-) -> dict[str, LocalForecast]:  # skipped: reason covered in robot framework
+) -> dict[str, dict[str, list[Forecast]]]:  # skipped: reason covered in robot framework
     """Given a zone name get the forecast for all of the corresponding cities
 
     Args:
@@ -66,7 +68,20 @@ def create_html_multi_city(
     logger.info("Created all reports for each city.")
 
 
-def main(zone: str, output: Path, summarize: bool, limit: int) -> None:
+def zone_to_dict(forecast_data: dict[str, dict[str, list[Forecast]]]) -> dict:
+    """Serialize weekly forecasts into a dictionary.
+
+    Args:
+        data: A dictionary mapping dates to lists of forecast objects.
+
+    Returns:
+        A dictionary mapping dates to lists of JSON-serializable forecast
+        dictionaries.
+    """
+    return {city: weekly_to_dict(data) for city, data in forecast_data.items()}
+
+
+def main(zone: str, output: Path, formatter: str, summarize: bool, limit: int) -> None:
     """Create the report for the zone
 
     Args:
@@ -85,4 +100,12 @@ def main(zone: str, output: Path, summarize: bool, limit: int) -> None:
             logger.info(f"Forecast for {city}")
             print_current_weather(current_weather=city_data)
     else:
-        create_html_multi_city(data=forecast_data, output_dir=output)
+        match formatter:
+            case "html":
+                create_html_multi_city(data=forecast_data, output_dir=output)
+            case "json":
+                json_data = zone_to_dict(forecast_data)
+
+                export_json(
+                    data=json_data, output_dir=output, name=f"forecast_{zone}.json"
+                )
