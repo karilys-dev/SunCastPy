@@ -17,7 +17,7 @@ def export_file(
     """Export data using a provided writer function."""
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    data_file = output_dir / name
+    data_file = output_dir / name.replace(" ", "_")
 
     with open(data_file, "w", encoding="utf-8") as file:
         writer(file, data)
