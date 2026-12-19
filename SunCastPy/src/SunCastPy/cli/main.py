@@ -31,7 +31,7 @@ def main(args=parse_args(), log_level=logging.INFO):
         # City or coordinates
         city_report(
             output=args.output,
-            # formatter=args.formatter,
+            formatter=args.formatter,
             group_by=args.group_by,
             kwargs={
                 "limit": args.limit,

@@ -5,8 +5,9 @@ from pathlib import Path
 
 from SunCastPy.models.NOAA.base_local_forecast import LocalForecast
 from SunCastPy.models.NOAA.forecast import Forecast
+from SunCastPy.models.NOAA.weekly_forecast import weekly_to_dict
 from SunCastPy.utils.current_weather import print_current_weather
-from SunCastPy.utils.export_file import export_html
+from SunCastPy.utils.export_file import export_html, export_json
 from SunCastPy.utils.html_renderer import render_html
 
 logger = logging.getLogger(__name__)
@@ -31,6 +32,7 @@ def get_city_forecast(kwargs: dict) -> LocalForecast:
 def report_forecast(
     data: LocalForecast,
     output: Path | None = None,
+    formatter: str = "",
     group_by: str | None = "",
     html_report: bool = False,
 ) -> str | None:
@@ -52,7 +54,15 @@ def report_forecast(
             template="forecast.html.j2",
         )
         if output:
-            export_html(data=html, output_dir=output, name="index.html")
+            match formatter:
+                case "html":
+                    export_html(data=html, output_dir=output, name="index.html")
+                case "json":
+                    export_json(
+                        data=weekly_to_dict(grouped_weather),
+                        output_dir=output,
+                        name=f"forecast_{location}.json",
+                    )
             logger.info("Report saved to output directory.")
         else:
             return html
@@ -68,6 +78,7 @@ def report_forecast(
 def main(
     kwargs: dict,
     output: Path | None = None,
+    formatter: str = "",
     group_by: str | None = "",
     html_report: bool = False,
 ):
@@ -81,6 +92,7 @@ def main(
     return report_forecast(
         data=get_city_forecast(kwargs=kwargs),
         output=output,
+        formatter=formatter,
         group_by=group_by,
         html_report=html_report,
     )
