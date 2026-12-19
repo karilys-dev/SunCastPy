@@ -6,7 +6,6 @@ from datetime import datetime, time, timedelta
 from SunCastPy.data.zones_url import SJU_ZONES
 from SunCastPy.models.NOAA.forecast import Forecast
 from SunCastPy.models.NOAA.weekly_forecast import WeeklyForecast
-from SunCastPy.utils.cli_args import GROUP_BY_OPTIONS
 from SunCastPy.utils.utils import (
     get_api_details,
     get_forecast_location_name,
@@ -66,6 +65,19 @@ class LocalForecast:
         if summarize:
             self.forecast = self._summarize_time_slots()
 
+    def to_dict(self) -> dict:
+        """Convert the LocalForecast to a dictionary.
+
+        Returns:
+            dict: Dict object representing the LocalForecast.
+        """
+        return {
+            "location": self.location,
+            "forecast": [
+                forecast.model_dump(mode="json") for forecast in self.forecast
+            ],
+        }
+
     def group_by(self, group_by: str) -> dict[str, list[Forecast]]:
         """Filter the weather by forecast or date
 
@@ -75,13 +87,13 @@ class LocalForecast:
         Returns:
             dict[str, list[Forecast]] | LocalForecast: Grouped data
         """
-        if group_by not in GROUP_BY_OPTIONS:
-            raise ValueError("No valid grouping method provided")
         match group_by:
             case "forecast":
                 return self.group_by_forecast()
             case "date":
                 return self.group_by_date().weekly
+            case _:
+                raise ValueError("No valid grouping method provided")
 
     def group_by_forecast(self) -> dict[str, list[Forecast]]:
         """Group the weather periods by forecast name.
