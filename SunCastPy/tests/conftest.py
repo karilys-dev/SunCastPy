@@ -1,6 +1,7 @@
 # pylint: disable=redefined-outer-name,unused-argument
 
 # Importing the Pytest library
+import copy
 import json
 from datetime import datetime
 from pathlib import Path
@@ -50,7 +51,9 @@ def test_data(mock_get_request, mock_city, sju_data, sju_forecast):
     data["summarized"] = _get_sample_data({"summarize": True})
     data["city"] = _get_sample_data({"city": "Test"})
     data["limit_3"] = _get_sample_data({"city": "Test", "limit": 3})
-    data["summarized_LocalForecast_2"] = data["summarized"]["LocalForecast"]
+    data["summarized_LocalForecast_2"] = copy.deepcopy(
+        data["summarized"]["LocalForecast"]
+    )
     data["summarized_LocalForecast_2"].forecast = data[
         "summarized_LocalForecast_2"
     ].limit_forecast(2)
