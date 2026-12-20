@@ -108,3 +108,7 @@ expected_dict["weekly_dict"] = {
     "Sunday 2026-03-22": expected_dict["LocalForecast_limit_2"]["forecast"][:3],
     "Monday 2026-03-23": expected_dict["LocalForecast_limit_2"]["forecast"][3:],
 }
+expected_dict["zone"] = {
+    "city_1": expected_dict["weekly_dict"],
+    "city_2": expected_dict["weekly_dict"],
+}
