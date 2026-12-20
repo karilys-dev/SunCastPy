@@ -85,9 +85,9 @@ class Test_LocalForecast:
         # Test the values
         assert len(expected) == len(console), "Expected output length was not the same."
         for current, real in zip(console, expected):
-            assert normalize_output(current).endswith(
-                normalize_output(real)
-            ), f"Console output [{current}] did not contain expected output {real}."
+            assert normalize_output(current).endswith(normalize_output(real)), (
+                f"Console output [{current}] did not contain expected output {real}."
+            )
 
     def test_group_by_dayname(
         self, test_data, mock_datetime_today, today_str, expected_data_group_by_dayname
@@ -101,9 +101,9 @@ class Test_LocalForecast:
         for key, val in grouped_data.items():
             parsed_date = datetime.strptime(key, "%A %Y-%m-%d").date()
             for prev_dt, curr_dt in zip(val, val[1:]):
-                assert (
-                    prev_dt.start_time <= curr_dt.start_time
-                ), f"Out of order: {prev_dt.start_time} is after {curr_dt.start_time}"
+                assert prev_dt.start_time <= curr_dt.start_time, (
+                    f"Out of order: {prev_dt.start_time} is after {curr_dt.start_time}"
+                )
             for item in val:
                 dt_date = item.start_time.date()
                 assert parsed_date == dt_date, f"Expected {parsed_date}, got {dt_date}"
@@ -134,6 +134,10 @@ class Test_LocalForecast:
         err_msg = "Invalid number of days to limit the forecast."
         with pytest.raises(ValueError, match=err_msg):
             data.limit_forecast(10)
+
+    def test_convert_dict(self, test_data, expected_dict_converter):
+        class_data: LocalForecast = test_data["summarized_LocalForecast_2"]
+        assert class_data.to_dict() == expected_dict_converter["LocalForecast_limit_2"]
 
 
 class Test_Forecast:
@@ -178,7 +182,9 @@ class Test_Console_Output:
         data: LocalForecast = test_data["summarized"]["LocalForecast"]
         data.forecast = data.limit_forecast(limit=3)
         with caplog.at_level(logging.INFO):
-            zone_report(zone="Test Zone", output=None, summarize=True, limit=2)
+            zone_report(
+                zone="Test Zone", output=None, summarize=True, limit=2, formatter=None
+            )
 
         # Convert values to lists to compare
         console = caplog.text.splitlines("\n")
@@ -187,6 +193,6 @@ class Test_Console_Output:
         # Test the values
         assert len(expected) == len(console), "Expected output length was not the same."
         for current, real in zip(console, expected):
-            assert normalize_output(current).endswith(
-                normalize_output(real)
-            ), f"Console output [{current}] did not contain expected output {real}."
+            assert normalize_output(current).endswith(normalize_output(real)), (
+                f"Console output [{current}] did not contain expected output {real}."
+            )
