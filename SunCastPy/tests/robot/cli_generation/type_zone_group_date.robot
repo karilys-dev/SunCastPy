@@ -20,10 +20,10 @@ ${OUTPUT_DIR}           NONE
 ...                     Carolina.html
 ...                     Catano.html
 ...                     Guaynabo.html
-...                     San Juan.html
-...                     Toa Alta.html
-...                     Toa Baja.html
-...                     Trujillo Alto.html
+...                     San_Juan.html
+...                     Toa_Alta.html
+...                     Toa_Baja.html
+...                     Trujillo_Alto.html
 
 
 *** Test Cases ***
