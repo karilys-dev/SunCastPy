@@ -6,6 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 import pytest
+from data.expected_dict_conversion import expected_dict
 from data.expected_forecast_flat import EXPECTED_FLATTENED_FORECAST
 from data.grouped_url import MOCK_GROUPED_URL
 from SunCastPy.models.NOAA.base_local_forecast import LocalForecast
@@ -49,6 +50,10 @@ def test_data(mock_get_request, mock_city, sju_data, sju_forecast):
     data["summarized"] = _get_sample_data({"summarize": True})
     data["city"] = _get_sample_data({"city": "Test"})
     data["limit_3"] = _get_sample_data({"city": "Test", "limit": 3})
+    data["summarized_LocalForecast_2"] = data["summarized"]["LocalForecast"]
+    data["summarized_LocalForecast_2"].forecast = data[
+        "summarized_LocalForecast_2"
+    ].limit_forecast(2)
     return data
 
 
@@ -268,3 +273,8 @@ def mock_datetime_today(monkeypatch, today_str):
             return today_str
 
     monkeypatch.setattr("SunCastPy.models.NOAA.weekly_forecast.datetime", MockDateTime)
+
+
+@pytest.fixture
+def expected_dict_converter():
+    return expected_dict
