@@ -72,7 +72,8 @@ def zone_to_dict(forecast_data: dict[str, dict[str, list[Forecast]]]) -> dict:
     """Serialize weekly forecasts into a dictionary.
 
     Args:
-        data: A dictionary mapping dates to lists of forecast objects.
+        forecast_data (dict[str, dict[str, list[Forecast]]]): A dictionary mapping dates
+            to lists of forecast objects.
 
     Returns:
         A dictionary mapping dates to lists of JSON-serializable forecast

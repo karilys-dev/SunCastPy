@@ -3,6 +3,7 @@ site_description: Puerto Rico weather forecasting Python package
 
 theme:
   name: material
+  logo: assets/logo.png
   features:
     - navigation.sections
     - navigation.expand
