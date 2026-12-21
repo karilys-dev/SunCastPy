@@ -1,6 +1,6 @@
-<!-- --8<-- [start:overview] -->
 # SunCastPy
-
+![SunCastPy](./docs/assets/logo.png)
+<!-- --8<-- [start:overview] -->
 A Python-powered weather application for Puerto Rico, providing easy access to National Weather Service (NWS) forecasts through a web interface, REST API, and command-line interface.
 
 ## Overview
