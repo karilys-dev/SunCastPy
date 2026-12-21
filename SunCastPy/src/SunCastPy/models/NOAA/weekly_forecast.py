@@ -30,7 +30,7 @@ class WeeklyForecast:
                 if format_date(datetime.today()) == key:
                     setattr(self, "today", value)
 
-    def group_by_date(self, forecast_list: list[Forecast]) -> dict:
+    def group_by_date(self, forecast_list: list[Forecast]) -> dict[str, list[Forecast]]:
         """Group the forecast by day of the week
 
         Args:
@@ -49,3 +49,19 @@ class WeeklyForecast:
             result[weekday].append(current)
 
         return dict(result)
+
+
+def weekly_to_dict(data: dict[str, list[Forecast]]) -> dict[str, list[dict]]:
+    """Serialize weekly forecasts into a dictionary.
+
+    Args:
+        data: A dictionary mapping dates to lists of forecast objects.
+
+    Returns:
+        A dictionary mapping dates to lists of JSON-serializable forecast
+        dictionaries.
+    """
+    return {
+        date: [forecast.model_dump(mode="json") for forecast in forecasts]
+        for date, forecasts in data.items()
+    }

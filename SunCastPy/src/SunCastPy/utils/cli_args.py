@@ -80,6 +80,12 @@ def weather_parser() -> argparse.ArgumentParser:
         default=None,
         help="Output file or directory path",
     )
+    parser.add_argument(
+        "--formatter",
+        choices=["json", "html"],
+        default="html",
+        help="Output formatter (json or html).",
+    )
     return parser
 
 

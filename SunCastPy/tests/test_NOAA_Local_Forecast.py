@@ -8,6 +8,7 @@ from SunCastPy.models.NOAA.base_local_forecast import LocalForecast
 from SunCastPy.models.NOAA.forecast import Forecast
 from SunCastPy.report.city import report_forecast
 from SunCastPy.report.zone import main as zone_report
+from SunCastPy.report.zone import zone_to_dict
 from SunCastPy.utils.cli_args import GROUP_BY_OPTIONS
 from SunCastPy.utils.utils import format_date
 
@@ -65,30 +66,6 @@ class Test_LocalForecast:
             assert isinstance(grouped[forecast][0], Forecast)
             assert len(grouped[forecast]) == expected[forecast][data_type]
 
-    @pytest.mark.parametrize("test_name", ("date", "forecast", None))
-    def test_console_group_by(
-        self, test_data, caplog, expected_data_group_by_console, test_name
-    ):
-        def normalize_output(text: str) -> str:
-            return re.sub(r"[\n\t]", "", re.sub(r"\s+", " ", text)).strip()
-
-        # Generate test console output
-        data: LocalForecast = test_data["summarized"]["LocalForecast"]
-        data.forecast = data.limit_forecast(limit=3)
-        with caplog.at_level(logging.INFO):
-            report_forecast(data, group_by=test_name)
-
-        # Convert values to lists to compare
-        expected = expected_data_group_by_console[test_name].splitlines()
-        console = caplog.text.splitlines("\n")
-
-        # Test the values
-        assert len(expected) == len(console), "Expected output length was not the same."
-        for current, real in zip(console, expected):
-            assert normalize_output(current).endswith(
-                normalize_output(real)
-            ), f"Console output [{current}] did not contain expected output {real}."
-
     def test_group_by_dayname(
         self, test_data, mock_datetime_today, today_str, expected_data_group_by_dayname
     ):
@@ -101,9 +78,9 @@ class Test_LocalForecast:
         for key, val in grouped_data.items():
             parsed_date = datetime.strptime(key, "%A %Y-%m-%d").date()
             for prev_dt, curr_dt in zip(val, val[1:]):
-                assert (
-                    prev_dt.start_time <= curr_dt.start_time
-                ), f"Out of order: {prev_dt.start_time} is after {curr_dt.start_time}"
+                assert prev_dt.start_time <= curr_dt.start_time, (
+                    f"Out of order: {prev_dt.start_time} is after {curr_dt.start_time}"
+                )
             for item in val:
                 dt_date = item.start_time.date()
                 assert parsed_date == dt_date, f"Expected {parsed_date}, got {dt_date}"
@@ -134,6 +111,10 @@ class Test_LocalForecast:
         err_msg = "Invalid number of days to limit the forecast."
         with pytest.raises(ValueError, match=err_msg):
             data.limit_forecast(10)
+
+    def test_convert_dict(self, test_data, expected_dict_converter):
+        class_data: LocalForecast = test_data["summarized_LocalForecast_2"]
+        assert class_data.to_dict() == expected_dict_converter["LocalForecast_limit_2"]
 
 
 class Test_Forecast:
@@ -169,7 +150,31 @@ class Test_Forecast:
         assert value == getattr(class_data, param_name)
 
 
-class Test_Console_Output:
+class Test_Report:
+    @pytest.mark.parametrize("test_name", ("date", "forecast", None))
+    def test_console_group_by(
+        self, test_data, caplog, expected_data_group_by_console, test_name
+    ):
+        def normalize_output(text: str) -> str:
+            return re.sub(r"[\n\t]", "", re.sub(r"\s+", " ", text)).strip()
+
+        # Generate test console output
+        data: LocalForecast = test_data["summarized"]["LocalForecast"]
+        data.forecast = data.limit_forecast(limit=3)
+        with caplog.at_level(logging.INFO):
+            report_forecast(data, group_by=test_name)
+
+        # Convert values to lists to compare
+        expected = expected_data_group_by_console[test_name].splitlines()
+        console = caplog.text.splitlines("\n")
+
+        # Test the values
+        assert len(expected) == len(console), "Expected output length was not the same."
+        for current, real in zip(console, expected):
+            assert normalize_output(current).endswith(normalize_output(real)), (
+                f"Console output [{current}] did not contain expected output {real}."
+            )
+
     def test_console_zone(self, test_data, caplog, expected_data_group_by_console):
         def normalize_output(text: str) -> str:
             return re.sub(r"[\n\t]", "", re.sub(r"\s+", " ", text)).strip()
@@ -178,7 +183,9 @@ class Test_Console_Output:
         data: LocalForecast = test_data["summarized"]["LocalForecast"]
         data.forecast = data.limit_forecast(limit=3)
         with caplog.at_level(logging.INFO):
-            zone_report(zone="Test Zone", output=None, summarize=True, limit=2)
+            zone_report(
+                zone="Test Zone", output=None, summarize=True, limit=2, formatter=None
+            )
 
         # Convert values to lists to compare
         console = caplog.text.splitlines("\n")
@@ -187,6 +194,13 @@ class Test_Console_Output:
         # Test the values
         assert len(expected) == len(console), "Expected output length was not the same."
         for current, real in zip(console, expected):
-            assert normalize_output(current).endswith(
-                normalize_output(real)
-            ), f"Console output [{current}] did not contain expected output {real}."
+            assert normalize_output(current).endswith(normalize_output(real)), (
+                f"Console output [{current}] did not contain expected output {real}."
+            )
+
+    def test_zone_report_json(self, test_data, expected_dict_converter):
+        data = {
+            city: test_data["summarized_LocalForecast_2"].group_by("date")
+            for city in expected_dict_converter["zone"].keys()
+        }
+        assert zone_to_dict(data) == expected_dict_converter["zone"]

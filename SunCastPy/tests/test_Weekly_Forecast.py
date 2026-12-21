@@ -4,7 +4,7 @@ from datetime import datetime
 import pytest
 from SunCastPy.models.NOAA.base_local_forecast import LocalForecast
 from SunCastPy.models.NOAA.forecast import Forecast
-from SunCastPy.models.NOAA.weekly_forecast import WeeklyForecast
+from SunCastPy.models.NOAA.weekly_forecast import WeeklyForecast, weekly_to_dict
 from SunCastPy.utils.utils import format_date
 
 
@@ -49,3 +49,10 @@ class Test_weekly_forecast:
                 assert getattr(weekly_object, dayname) == grouped[day]
                 if day == format_date(today_str):
                     assert weekly_object.today == grouped[day]
+
+    def test_weekly_dict(self, test_data, expected_dict_converter):
+        data: LocalForecast = test_data["summarized_LocalForecast_2"]
+        assert (
+            weekly_to_dict(data.group_by_date().weekly)
+            == expected_dict_converter["weekly_dict"]
+        )
