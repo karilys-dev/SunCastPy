@@ -28,7 +28,7 @@ class LocalForecast:
         longitude (float): Longitude coordinate. Required (along with `latitude`) if
                 `city` is not provided. Defaults to None.
         summarize (bool): Summarize the forecast data by grouping overlapping timeframes
-        without weather changes.
+            without weather changes.
         limit (int): Maximum number of forecast entries.
 
     Raises:
