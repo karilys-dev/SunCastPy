@@ -20,10 +20,10 @@ def get_forecast_all_cities_in_zone(
     zone_name: str,
     summarize: bool,
     limit: int,
-) -> (
+) -> tuple[
     dict[str, dict[str, list[Forecast]]],
     Alerts,
-):  # skipped: reason covered in robot framework
+]:  # skipped: reason covered in robot framework
     """Given a zone name get the forecast for all of the corresponding cities
 
     Args:
@@ -37,6 +37,7 @@ def get_forecast_all_cities_in_zone(
     zone_name = verify_list_options(zone_name, list(SJU_ZONES_GROUPED))
     forecast_cities = {}
     logger.info(f"Initiating forecast retrieval for all cities in [{zone_name}]")
+    alerts: Alerts = None  # pyright: ignore[reportAssignmentType]
     for city in SJU_ZONES_GROUPED[zone_name]["cities"]:
         logger.info(f"Getting forecast for {city}")
         current_data = LocalForecast(
@@ -44,8 +45,10 @@ def get_forecast_all_cities_in_zone(
             summarize=summarize,
             limit=limit,
         )
+        if not alerts:
+            alerts = current_data.alerts
         forecast_cities[city] = current_data.group_by("date")
-    return forecast_cities, current_data.alerts
+    return forecast_cities, alerts
 
 
 def create_html_multi_city(
