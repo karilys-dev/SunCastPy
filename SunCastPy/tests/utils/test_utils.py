@@ -3,7 +3,6 @@ import logging
 from datetime import datetime
 
 import pytest
-
 from SunCastPy.data.zones_url import SJU_ZONES, SJU_ZONES_GROUPED
 
 # from SunCastPy.Forecast.NOAA_base_local_forecast import Forecast, LocalForecast
@@ -51,19 +50,19 @@ class Test_Utils:
             pytest.param(
                 "Ponce",
                 SJU_ZONES_GROUPED,
-                "Invalid zone 'Ponce'. Did you mean: 'Ponce and Vicinity'?",
+                "Invalid value 'Ponce'. Did you mean: 'Ponce and Vicinity'?",
                 id="suggest Ponce",
             ),
             pytest.param(
                 "abcde",
                 SJU_ZONES_GROUPED,
-                "Invalid zone 'abcde'. Valid zones:",
-                id="invalid zone",
+                "Invalid value 'abcde'. Valid values:",
+                id="Invalid value",
             ),
         ),
     )
     def test_verify_list_options(self, value, list_options, expected):
-        if "Invalid zone" not in expected:
+        if "Invalid value" not in expected:
             tmp = utils.verify_list_options(value, list_options)
             assert tmp == expected
         else:
