@@ -103,7 +103,7 @@ class Test_Invalid_Input:
         assert response.status_code == 404, response.text
 
         expected_pattern = (
-            r"^Invalid zone 'unknown'\. Valid zones: Test( Zone)?(, Second)?\.$"
+            r"^Invalid value 'unknown'\. Valid values: Test( Zone)?(, Second)?\.$"
         )
 
         assert re.search(expected_pattern, response.json()["detail"])
@@ -178,6 +178,6 @@ class Test_Home_Page:
 
         normalized_response = re.sub(r"\s+", " ", response.text)
 
-        assert (
-            expected in normalized_response
-        ), f"Expected button for city {DEFAULTS['city']}"
+        assert expected in normalized_response, (
+            f"Expected button for city {DEFAULTS['city']}"
+        )

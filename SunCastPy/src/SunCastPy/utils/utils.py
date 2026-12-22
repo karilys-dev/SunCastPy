@@ -1,8 +1,8 @@
 """Standardize procedures and have a consistent error message."""
 
-from difflib import get_close_matches
 import json
 from datetime import datetime
+from difflib import get_close_matches
 
 import requests
 
@@ -132,11 +132,11 @@ def verify_list_options(verify_name: str, defaults_list: list) -> str:
             cutoff=0.4,
         )
 
-        detail = f"Invalid zone '{verify_name}'."
+        detail = f"Invalid value '{verify_name}'."
 
         if suggestions:
             detail += f" Did you mean: '{', '.join(suggestions)}'?"
 
-        detail += f" Valid zones: {', '.join(defaults_list)}."
+        detail += f" Valid values: {', '.join(defaults_list)}."
         raise ValueError(detail)
     return verify_name
