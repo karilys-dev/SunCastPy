@@ -4,6 +4,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
+from SunCastPy.models.NOAA.alerts import Alerts
 from SunCastPy.models.NOAA.forecast import Forecast
 from SunCastPy.utils.utils import format_hour
 
@@ -31,6 +32,7 @@ def render_index(locations: list[dict]) -> str:
 def render_html(
     grouped_data: dict[str, list[Forecast]],
     location: str,
+    alerts: Alerts,
     template: str,
     show_api_controls=False,
 ) -> str:
@@ -48,5 +50,6 @@ def render_html(
         grouped=grouped_data,
         format_hour=format_hour,
         location=location,
+        alerts=alerts,
         show_api_controls=show_api_controls,
     )

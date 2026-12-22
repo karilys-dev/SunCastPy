@@ -51,6 +51,7 @@ def report_forecast(
         html = render_html(
             grouped_data=grouped_weather,
             location=location,
+            alerts=data.alerts,
             template="forecast.html.j2",
         )
         if output:

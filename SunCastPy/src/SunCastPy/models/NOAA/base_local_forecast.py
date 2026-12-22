@@ -4,6 +4,7 @@ from collections import defaultdict
 from datetime import datetime, time, timedelta
 
 from SunCastPy.data.zones_url import SJU_ZONES
+from SunCastPy.models.NOAA.alerts import get_alerts
 from SunCastPy.models.NOAA.forecast import Forecast
 from SunCastPy.models.NOAA.weekly_forecast import WeeklyForecast
 from SunCastPy.utils.utils import (
@@ -50,6 +51,8 @@ class LocalForecast:
         if city:
             self.location = verify_list_options(city, list(SJU_ZONES))
             _periods = SJU_ZONES[city]["url"]
+            self.zone = SJU_ZONES[city]["forecastZone"].split("/")[-1]
+            self.alerts = get_alerts(self.zone)
         elif latitude is not None and longitude is not None:
             _details = get_api_details(latitude=latitude, longitude=longitude)
             self.location = get_forecast_location_name(
@@ -58,7 +61,6 @@ class LocalForecast:
             _periods = get_hourly_forecast_url(_details)
         else:
             raise ValueError("Missing city or latitude and longitude")
-
         self.periods = get_request(_periods)["properties"]["periods"]
         self.forecast: list[Forecast] = [Forecast(**p) for p in self.periods]
         self.forecast = self.limit_forecast(limit=limit)

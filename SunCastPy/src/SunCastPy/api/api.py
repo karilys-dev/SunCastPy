@@ -134,6 +134,7 @@ def report_city(
             grouped=data.group_by("date"),
             format_hour=format_hour,
             location=data.location,
+            alerts=data.alerts,
             show_api_controls=True,
         )
 
