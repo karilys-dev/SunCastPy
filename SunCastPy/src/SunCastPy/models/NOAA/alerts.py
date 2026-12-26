@@ -38,10 +38,7 @@ class Alerts:
     title: str = "Current watches, warnings, and advisories"
 
     def __post_init__(self):
-        self.alerts = [
-            AlertsProperties(**d.get("properties", {})) if isinstance(d, dict) else d
-            for d in self.alerts
-        ]
+        self.alerts = [AlertsProperties(**d.get("properties", {})) for d in self.alerts]
 
 
 def get_alerts(zone: str) -> Alerts:

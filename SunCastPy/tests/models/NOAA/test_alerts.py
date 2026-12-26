@@ -2,6 +2,7 @@ import json
 
 import pytest
 from conftest import TEST_DATA_DIR
+from pydantic import ValidationError
 from SunCastPy.models.NOAA.alerts import Alerts, AlertsProperties, get_alerts
 
 ZONES_REFERENCES = {
@@ -51,3 +52,14 @@ class Test_Variable:
             assert alert.event in alert.headline
             assert alert.onset.strftime("%B %-d at %-I:%M%p") in alert.headline
             assert alert.ends.strftime("%B %-d at %-I:%M%p") in alert.headline
+
+    def test_raises_error(self, alert_data_prz010):
+        with pytest.raises(
+            AttributeError,
+            match="'str' object has no attribute 'get'",
+        ):
+            Alerts(alert_data_prz010)
+        with pytest.raises(
+            ValidationError, match="11 validation errors for AlertsProperties"
+        ):
+            AlertsProperties(**{"dummy": None})
