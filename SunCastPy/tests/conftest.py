@@ -238,6 +238,7 @@ def mock_get_request(monkeypatch, sju_data, sju_forecast):
     Returns:
         _type_: Mocked test data
     """
+    sju_zone = sju_data["properties"]["forecastZone"].split("/")[-1]
 
     def fake_get_request(url: str):
         if url == "https://api.weather.gov/points/0,0":
@@ -250,12 +251,16 @@ def mock_get_request(monkeypatch, sju_data, sju_forecast):
             return {"loc": "00.0000,-11.1111"}
         if url in MOCK_GROUPED_URL.keys():
             return {"properties": {"name": MOCK_GROUPED_URL.get(url)}}
+        if "https://api.weather.gov/alerts/active/zone" in url:
+            if sju_zone in url:
+                return {}
         raise ValueError(f"Unexpected URL: {url}")
 
     monkeypatch.setattr(
         "SunCastPy.models.NOAA.base_local_forecast.get_request", fake_get_request
     )
     monkeypatch.setattr("SunCastPy.utils.utils.get_request", fake_get_request)
+    monkeypatch.setattr("SunCastPy.models.NOAA.alerts.get_request", fake_get_request)
 
 
 @pytest.fixture
