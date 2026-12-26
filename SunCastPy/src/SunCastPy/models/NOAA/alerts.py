@@ -1,6 +1,6 @@
 """Extract the alerts associated with the zone"""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 
 from pydantic import BaseModel, Field
@@ -34,8 +34,8 @@ class AlertsProperties(BaseModel):
 class Alerts:
     """Class containing the alerts and title"""
 
-    title: str
-    alerts: list[AlertsProperties]
+    alerts: list[AlertsProperties] = field(default_factory=list)
+    title: str = "Current watches, warnings, and advisories"
 
 
 def get_alerts(zone: str) -> Alerts:
@@ -49,7 +49,4 @@ def get_alerts(zone: str) -> Alerts:
     """
     response: dict = get_request(f"https://api.weather.gov/alerts/active/zone/{zone}")
     data = response.get("features", [])
-    alerts: list[AlertsProperties] = []
-    if data:
-        alerts = [AlertsProperties(**d["properties"]) for d in data]
-    return Alerts(title=response.get("title", ""), alerts=alerts)
+    return Alerts(alerts=[AlertsProperties(**d.get("properties", [])) for d in data])
