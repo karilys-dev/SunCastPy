@@ -71,9 +71,9 @@ def report_forecast(
     elif (
         group_by
     ):  # skipped: reason covered test_current_weather.py::test_print_LocalForecast
-        print_current_weather(data.group_by(group_by))
+        print_current_weather(data.group_by(group_by), alerts=data.alerts)
     else:
-        print_current_weather(current_weather=data)
+        print_current_weather(current_weather=data, alerts=data.alerts)
 
 
 def main(

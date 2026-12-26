@@ -109,7 +109,7 @@ def main(zone: str, output: Path, formatter: str, summarize: bool, limit: int) -
     if not output:
         for city, city_data in forecast_data.items():
             logger.info(f"Forecast for {city}")
-            print_current_weather(current_weather=city_data)
+            print_current_weather(current_weather=city_data, alerts=alerts)
     else:
         match formatter:
             case "html":
