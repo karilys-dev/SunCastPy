@@ -1,0 +1,399 @@
+{
+    "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+            "@version": "1.1",
+            "wx": "https://api.weather.gov/ontology#",
+            "@vocab": "https://api.weather.gov/ontology#"
+        }
+    ],
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eec2ef36995bf51e96378f2566830778e35d8b73.001.2",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eec2ef36995bf51e96378f2566830778e35d8b73.001.2",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.eec2ef36995bf51e96378f2566830778e35d8b73.001.2",
+                "areaDesc": "San Juan and Vicinity; Northeast; North Central; Northwest; Mayaguez and Vicinity",
+                "geocode": {
+                    "SAME": [
+                        "072021",
+                        "072031",
+                        "072033",
+                        "072061",
+                        "072127",
+                        "072135",
+                        "072137",
+                        "072139",
+                        "072029",
+                        "072037",
+                        "072053",
+                        "072069",
+                        "072087",
+                        "072089",
+                        "072103",
+                        "072119",
+                        "072013",
+                        "072017",
+                        "072051",
+                        "072054",
+                        "072091",
+                        "072143",
+                        "072145",
+                        "072005",
+                        "072027",
+                        "072065",
+                        "072071",
+                        "072115",
+                        "072003",
+                        "072011",
+                        "072067",
+                        "072097",
+                        "072099",
+                        "072117",
+                        "072125"
+                    ],
+                    "UGC": [
+                        "PRZ001",
+                        "PRZ002",
+                        "PRZ005",
+                        "PRZ008",
+                        "PRZ010"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/PRZ001",
+                    "https://api.weather.gov/zones/forecast/PRZ002",
+                    "https://api.weather.gov/zones/forecast/PRZ005",
+                    "https://api.weather.gov/zones/forecast/PRZ008",
+                    "https://api.weather.gov/zones/forecast/PRZ010"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fef3bcefde1f88d3e9654abb80b4f20f85537203.001.2",
+                        "identifier": "urn:oid:2.49.0.1.840.0.fef3bcefde1f88d3e9654abb80b4f20f85537203.001.2",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-25T20:45:00-04:00"
+                    }
+                ],
+                "sent": "2026-12-26T04:17:00-04:00",
+                "effective": "2026-12-26T04:17:00-04:00",
+                "onset": "2026-12-26T04:17:00-04:00",
+                "expires": "2026-12-26T12:30:00-04:00",
+                "ends": "2026-12-27T06:00:00-04:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Minor",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "High Surf Advisory",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS San Juan PR",
+                "headline": "High Surf Advisory issued December 26 at 4:17AM AST until December 27 at 6:00AM AST by NWS San Juan PR",
+                "description": "* WHAT...For the Coastal Flood Advisory, minor coastal flooding,\nespecially near high tides (more information in the impact\nsection). For the High Surf Advisory, large breaking waves of\n10 to 15 feet. For the High Rip Current Risk, life-threatening\nrip current.\n\n* WHERE...Beaches from northwestern to northeastern PR. The most\nvulnerable areas for coastal flooding, high surf and beach\nerosion include Pinones along road 187, Parcelas Suarez, Villas\ndel Mar, and Villa Cristiana in Loiza; Fortuna in Luquillo;\nPueblo and Tamarindo in Aguadilla; Barrio Obrero, Pueblo and\nJarealito in Arecibo; La Boca in Barceloneta; Machuca in Manati;\nPuerto Nuevo in Vega Baja; Ocean Park in San Juan; and Barrio\nEspinal in Aguada.\n\n* WHEN...For the Coastal Flood Advisory, until 6 PM AST on this\nevening. For the High Surf Advisory, 6 AM AST Sunday. For the\nHigh Rip Current Risk, through Sunday afternoon.\n\n* IMPACTS...For the Coastal Flood Advisory: Abnormally high\ntides combined with large breaking waves will result in minor\nto moderate beach erosion. For the High Surf Advisory, High\nwaves that can wash over jetties and sweep people and pets\nonto jagged rocks. Rough surf may also knock you down. Large\nbreaking waves will result in localized beach/dune structure\nerosion and dangerous swimming conditions. For the High Rip\nCurrent Risk, rip currents can sweep even the best swimmers\naway from shore into deeper water, where it becomes difficult\nto return to safety.\n\n* ADDITIONAL DETAILS... A long-period northerly swell will\ncontinue to spread across the Atlantic coastal waters and\nPassages from through the weekend. This swell could produce\nsudden, larger breaking waves along the northern beaches of\nPuerto Rico and the U.S. Virgin Islands. Breaking waves are\nexpected to reach 10 to 15 feet, and beach erosion and coastal\nflooding is possible, especially near the next high tide. The\nnext high tides, referenced to Mean Lower Low Water (MLLW), are\nexpected as follows: In Aguadilla, around 10:12 AM AST at 1.73\nft; in San Juan, at 11:15 AM AST at 1.88 feet; in Arecibo, at\n10:26 AM AST at 2.18 ft; in Fajardo, at around 1.84 ft at around\n10:44 AM AST; and in Botany Bay St. Thomas, at around 11:01 AM\nAST at 1.72 ft.",
+                "instruction": "There is a high risk of rip currents.\n\nRip currents are powerful channels of water flowing quickly away\nfrom shore, which occur most often at low spots or breaks in the\nsandbar and in the vicinity of structures such as groins, jetties\nand piers. Heed the advice of lifeguards, beach patrol flags and\nsigns.\n\nIf you become caught in a rip current, yell for help. Remain\ncalm, do not exhaust yourself and stay afloat while waiting for\nhelp. If you have to swim out of a rip current, swim parallel to\nshore and back toward the beach when possible. Do not attempt to\nswim directly against a rip current as you will tire quickly.\n\nA Coastal Flood Advisory indicates that onshore winds and tides\nwill combine to generate flooding of low areas along the shore.\n\nA High Surf Advisory means that high surf will affect beaches in\nthe advisory area, producing localized beach erosion and\ndangerous swimming conditions.",
+                "response": "Avoid",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWSJU"
+                    ],
+                    "WMOidentifier": [
+                        "WHCA42 TJSJ 260817"
+                    ],
+                    "NWSheadline": [
+                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 6 PM AST THIS EVENING... ...HIGH SURF ADVISORY REMAINS IN EFFECT UNTIL 6 AM AST SUNDAY... ...HIGH RIP CURRENT RISK REMAINS IN EFFECT THROUGH MONDAY AFTERNOON"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.TJSJ.SU.Y.0012.000000T0000Z-261227T1000Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-27T06:00:00-04:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.13b3d0936758ed18ca82860d452513fa102fb93d.001.3,2026-12-25T16:48:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.57b514d09dcce4f888d21988360abf9fbe1471ff.001.2,2026-12-25T07:43:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.a9dc5ffe18c753f90fb88377b00083989e73161f.001.2,2026-12-25T06:30:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.14711b0870703f069860b6337a1ecca5a25b080d.001.2,2026-12-25T03:54:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e3dbd0c136a5f61f0c7cbe2c6eb1cd3321e859be.001.2,2026-12-24T22:01:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.99aafe94931a603efa05f189c0119565d66238d6.001.2,2026-12-24T17:19:00-04:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "SUY"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eec2ef36995bf51e96378f2566830778e35d8b73.001.3",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eec2ef36995bf51e96378f2566830778e35d8b73.001.3",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.eec2ef36995bf51e96378f2566830778e35d8b73.001.3",
+                "areaDesc": "San Juan and Vicinity; Northeast; North Central; Northwest; Mayaguez and Vicinity",
+                "geocode": {
+                    "SAME": [
+                        "072021",
+                        "072031",
+                        "072033",
+                        "072061",
+                        "072127",
+                        "072135",
+                        "072137",
+                        "072139",
+                        "072029",
+                        "072037",
+                        "072053",
+                        "072069",
+                        "072087",
+                        "072089",
+                        "072103",
+                        "072119",
+                        "072013",
+                        "072017",
+                        "072051",
+                        "072054",
+                        "072091",
+                        "072143",
+                        "072145",
+                        "072005",
+                        "072027",
+                        "072065",
+                        "072071",
+                        "072115",
+                        "072003",
+                        "072011",
+                        "072067",
+                        "072097",
+                        "072099",
+                        "072117",
+                        "072125"
+                    ],
+                    "UGC": [
+                        "PRZ001",
+                        "PRZ002",
+                        "PRZ005",
+                        "PRZ008",
+                        "PRZ010"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/PRZ001",
+                    "https://api.weather.gov/zones/forecast/PRZ002",
+                    "https://api.weather.gov/zones/forecast/PRZ005",
+                    "https://api.weather.gov/zones/forecast/PRZ008",
+                    "https://api.weather.gov/zones/forecast/PRZ010"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fef3bcefde1f88d3e9654abb80b4f20f85537203.001.3",
+                        "identifier": "urn:oid:2.49.0.1.840.0.fef3bcefde1f88d3e9654abb80b4f20f85537203.001.3",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-25T20:45:00-04:00"
+                    }
+                ],
+                "sent": "2026-12-26T04:17:00-04:00",
+                "effective": "2026-12-26T04:17:00-04:00",
+                "onset": "2026-12-26T04:17:00-04:00",
+                "expires": "2026-12-26T12:30:00-04:00",
+                "ends": "2026-12-28T18:00:00-04:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Moderate",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Rip Current Statement",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS San Juan PR",
+                "headline": "Rip Current Statement issued December 26 at 4:17AM AST until December 28 at 6:00PM AST by NWS San Juan PR",
+                "description": "* WHAT...For the Coastal Flood Advisory, minor coastal flooding,\nespecially near high tides (more information in the impact\nsection). For the High Surf Advisory, large breaking waves of\n10 to 15 feet. For the High Rip Current Risk, life-threatening\nrip current.\n\n* WHERE...Beaches from northwestern to northeastern PR. The most\nvulnerable areas for coastal flooding, high surf and beach\nerosion include Pinones along road 187, Parcelas Suarez, Villas\ndel Mar, and Villa Cristiana in Loiza; Fortuna in Luquillo;\nPueblo and Tamarindo in Aguadilla; Barrio Obrero, Pueblo and\nJarealito in Arecibo; La Boca in Barceloneta; Machuca in Manati;\nPuerto Nuevo in Vega Baja; Ocean Park in San Juan; and Barrio\nEspinal in Aguada.\n\n* WHEN...For the Coastal Flood Advisory, until 6 PM AST on this\nevening. For the High Surf Advisory, 6 AM AST Sunday. For the\nHigh Rip Current Risk, through Sunday afternoon.\n\n* IMPACTS...For the Coastal Flood Advisory: Abnormally high\ntides combined with large breaking waves will result in minor\nto moderate beach erosion. For the High Surf Advisory, High\nwaves that can wash over jetties and sweep people and pets\nonto jagged rocks. Rough surf may also knock you down. Large\nbreaking waves will result in localized beach/dune structure\nerosion and dangerous swimming conditions. For the High Rip\nCurrent Risk, rip currents can sweep even the best swimmers\naway from shore into deeper water, where it becomes difficult\nto return to safety.\n\n* ADDITIONAL DETAILS... A long-period northerly swell will\ncontinue to spread across the Atlantic coastal waters and\nPassages from through the weekend. This swell could produce\nsudden, larger breaking waves along the northern beaches of\nPuerto Rico and the U.S. Virgin Islands. Breaking waves are\nexpected to reach 10 to 15 feet, and beach erosion and coastal\nflooding is possible, especially near the next high tide. The\nnext high tides, referenced to Mean Lower Low Water (MLLW), are\nexpected as follows: In Aguadilla, around 10:12 AM AST at 1.73\nft; in San Juan, at 11:15 AM AST at 1.88 feet; in Arecibo, at\n10:26 AM AST at 2.18 ft; in Fajardo, at around 1.84 ft at around\n10:44 AM AST; and in Botany Bay St. Thomas, at around 11:01 AM\nAST at 1.72 ft.",
+                "instruction": "There is a high risk of rip currents.\n\nRip currents are powerful channels of water flowing quickly away\nfrom shore, which occur most often at low spots or breaks in the\nsandbar and in the vicinity of structures such as groins, jetties\nand piers. Heed the advice of lifeguards, beach patrol flags and\nsigns.\n\nIf you become caught in a rip current, yell for help. Remain\ncalm, do not exhaust yourself and stay afloat while waiting for\nhelp. If you have to swim out of a rip current, swim parallel to\nshore and back toward the beach when possible. Do not attempt to\nswim directly against a rip current as you will tire quickly.\n\nA Coastal Flood Advisory indicates that onshore winds and tides\nwill combine to generate flooding of low areas along the shore.\n\nA High Surf Advisory means that high surf will affect beaches in\nthe advisory area, producing localized beach erosion and\ndangerous swimming conditions.",
+                "response": "Avoid",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWSJU"
+                    ],
+                    "WMOidentifier": [
+                        "WHCA42 TJSJ 260817"
+                    ],
+                    "NWSheadline": [
+                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 6 PM AST THIS EVENING... ...HIGH SURF ADVISORY REMAINS IN EFFECT UNTIL 6 AM AST SUNDAY... ...HIGH RIP CURRENT RISK REMAINS IN EFFECT THROUGH MONDAY AFTERNOON"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.TJSJ.RP.S.0034.000000T0000Z-261228T2200Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-28T18:00:00-04:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.13b3d0936758ed18ca82860d452513fa102fb93d.001.1,2026-12-25T16:48:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.57b514d09dcce4f888d21988360abf9fbe1471ff.001.3,2026-12-25T07:43:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.a9dc5ffe18c753f90fb88377b00083989e73161f.001.3,2026-12-25T06:30:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.14711b0870703f069860b6337a1ecca5a25b080d.001.3,2026-12-25T03:54:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e3dbd0c136a5f61f0c7cbe2c6eb1cd3321e859be.001.3,2026-12-24T22:01:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.99aafe94931a603efa05f189c0119565d66238d6.001.3,2026-12-24T17:19:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.16adf7d3be229ff2f394ccd4b951310e4bfa5496.001.1,2026-12-24T09:45:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.bbe16eb29e23061eb72f6894de6b5b14ae1e0d6f.001.2,2026-12-24T04:17:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.363e15cda563cd84414f6881d47e5dcc73d300dd.001.2,2026-12-23T21:50:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.f32cd5fa79f9f55fe2edac35492abbe32d72e04c.001.2,2026-12-23T16:47:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.cca33a38e845011cfd7741a2089ae2c744abdbc2.001.3,2026-12-23T10:05:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.2d00159116c92d6626f2758a3cc348ec32e2647d.001.3,2026-12-23T06:41:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.a5089a2dcf6a05a437f90093b54887b8fbf0ced0.001.3,2026-12-23T03:43:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.3a49830915070d494637399bfb4ad93be15b1bc3.001.3,2026-12-22T23:30:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.eac9a5927b7d75777fa7d5be701da76f323d4c5c.001.3,2026-12-22T21:09:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d41e3e286ec72fe2c3143a2574cce3ff3d329463.001.3,2026-12-22T16:43:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.abb234d7a5121321ee0061cd0dc6808907186507.002.3,2026-12-22T12:05:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.abb234d7a5121321ee0061cd0dc6808907186507.001.3,2026-12-22T12:05:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.38538c81495d4352b012efad4f357f9db97b94f4.002.3,2026-12-22T06:32:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.38538c81495d4352b012efad4f357f9db97b94f4.001.3,2026-12-22T06:32:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1da0132174fb4a94f5287b14bbbf2b6e078614fd.002.2,2026-12-22T04:29:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1da0132174fb4a94f5287b14bbbf2b6e078614fd.001.2,2026-12-22T04:29:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.cd8d284493d99f562666657bc04d938961614dea.002.2,2026-12-21T21:12:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.cd8d284493d99f562666657bc04d938961614dea.001.2,2026-12-21T21:12:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.0f9a98828946edc6c13bfe6a1baa27e5f461e7d1.002.2,2026-12-21T16:10:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.0f9a98828946edc6c13bfe6a1baa27e5f461e7d1.001.2,2026-12-21T16:10:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.63c0458caed8f73b9fa1f309d4049a359741e9be.001.2,2026-12-21T10:40:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1e5d2195c279f3628fa76d75b16f247b56533e50.001.1,2026-12-21T02:14:00-04:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "RPS"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eec2ef36995bf51e96378f2566830778e35d8b73.001.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eec2ef36995bf51e96378f2566830778e35d8b73.001.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.eec2ef36995bf51e96378f2566830778e35d8b73.001.1",
+                "areaDesc": "San Juan and Vicinity; Northeast; North Central; Northwest; Mayaguez and Vicinity",
+                "geocode": {
+                    "SAME": [
+                        "072021",
+                        "072031",
+                        "072033",
+                        "072061",
+                        "072127",
+                        "072135",
+                        "072137",
+                        "072139",
+                        "072029",
+                        "072037",
+                        "072053",
+                        "072069",
+                        "072087",
+                        "072089",
+                        "072103",
+                        "072119",
+                        "072013",
+                        "072017",
+                        "072051",
+                        "072054",
+                        "072091",
+                        "072143",
+                        "072145",
+                        "072005",
+                        "072027",
+                        "072065",
+                        "072071",
+                        "072115",
+                        "072003",
+                        "072011",
+                        "072067",
+                        "072097",
+                        "072099",
+                        "072117",
+                        "072125"
+                    ],
+                    "UGC": [
+                        "PRZ001",
+                        "PRZ002",
+                        "PRZ005",
+                        "PRZ008",
+                        "PRZ010"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/PRZ001",
+                    "https://api.weather.gov/zones/forecast/PRZ002",
+                    "https://api.weather.gov/zones/forecast/PRZ005",
+                    "https://api.weather.gov/zones/forecast/PRZ008",
+                    "https://api.weather.gov/zones/forecast/PRZ010"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fef3bcefde1f88d3e9654abb80b4f20f85537203.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.fef3bcefde1f88d3e9654abb80b4f20f85537203.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-25T20:45:00-04:00"
+                    }
+                ],
+                "sent": "2026-12-26T04:17:00-04:00",
+                "effective": "2026-12-26T04:17:00-04:00",
+                "onset": "2026-12-26T04:17:00-04:00",
+                "expires": "2026-12-26T12:30:00-04:00",
+                "ends": "2026-12-26T18:00:00-04:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Minor",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Coastal Flood Advisory",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS San Juan PR",
+                "headline": "Coastal Flood Advisory issued December 26 at 4:17AM AST until December 26 at 6:00PM AST by NWS San Juan PR",
+                "description": "* WHAT...For the Coastal Flood Advisory, minor coastal flooding,\nespecially near high tides (more information in the impact\nsection). For the High Surf Advisory, large breaking waves of\n10 to 15 feet. For the High Rip Current Risk, life-threatening\nrip current.\n\n* WHERE...Beaches from northwestern to northeastern PR. The most\nvulnerable areas for coastal flooding, high surf and beach\nerosion include Pinones along road 187, Parcelas Suarez, Villas\ndel Mar, and Villa Cristiana in Loiza; Fortuna in Luquillo;\nPueblo and Tamarindo in Aguadilla; Barrio Obrero, Pueblo and\nJarealito in Arecibo; La Boca in Barceloneta; Machuca in Manati;\nPuerto Nuevo in Vega Baja; Ocean Park in San Juan; and Barrio\nEspinal in Aguada.\n\n* WHEN...For the Coastal Flood Advisory, until 6 PM AST on this\nevening. For the High Surf Advisory, 6 AM AST Sunday. For the\nHigh Rip Current Risk, through Sunday afternoon.\n\n* IMPACTS...For the Coastal Flood Advisory: Abnormally high\ntides combined with large breaking waves will result in minor\nto moderate beach erosion. For the High Surf Advisory, High\nwaves that can wash over jetties and sweep people and pets\nonto jagged rocks. Rough surf may also knock you down. Large\nbreaking waves will result in localized beach/dune structure\nerosion and dangerous swimming conditions. For the High Rip\nCurrent Risk, rip currents can sweep even the best swimmers\naway from shore into deeper water, where it becomes difficult\nto return to safety.\n\n* ADDITIONAL DETAILS... A long-period northerly swell will\ncontinue to spread across the Atlantic coastal waters and\nPassages from through the weekend. This swell could produce\nsudden, larger breaking waves along the northern beaches of\nPuerto Rico and the U.S. Virgin Islands. Breaking waves are\nexpected to reach 10 to 15 feet, and beach erosion and coastal\nflooding is possible, especially near the next high tide. The\nnext high tides, referenced to Mean Lower Low Water (MLLW), are\nexpected as follows: In Aguadilla, around 10:12 AM AST at 1.73\nft; in San Juan, at 11:15 AM AST at 1.88 feet; in Arecibo, at\n10:26 AM AST at 2.18 ft; in Fajardo, at around 1.84 ft at around\n10:44 AM AST; and in Botany Bay St. Thomas, at around 11:01 AM\nAST at 1.72 ft.",
+                "instruction": "There is a high risk of rip currents.\n\nRip currents are powerful channels of water flowing quickly away\nfrom shore, which occur most often at low spots or breaks in the\nsandbar and in the vicinity of structures such as groins, jetties\nand piers. Heed the advice of lifeguards, beach patrol flags and\nsigns.\n\nIf you become caught in a rip current, yell for help. Remain\ncalm, do not exhaust yourself and stay afloat while waiting for\nhelp. If you have to swim out of a rip current, swim parallel to\nshore and back toward the beach when possible. Do not attempt to\nswim directly against a rip current as you will tire quickly.\n\nA Coastal Flood Advisory indicates that onshore winds and tides\nwill combine to generate flooding of low areas along the shore.\n\nA High Surf Advisory means that high surf will affect beaches in\nthe advisory area, producing localized beach erosion and\ndangerous swimming conditions.",
+                "response": "Monitor",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWSJU"
+                    ],
+                    "WMOidentifier": [
+                        "WHCA42 TJSJ 260817"
+                    ],
+                    "NWSheadline": [
+                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 6 PM AST THIS EVENING... ...HIGH SURF ADVISORY REMAINS IN EFFECT UNTIL 6 AM AST SUNDAY... ...HIGH RIP CURRENT RISK REMAINS IN EFFECT THROUGH MONDAY AFTERNOON"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.TJSJ.CF.Y.0005.000000T0000Z-261226T2200Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-26T18:00:00-04:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.13b3d0936758ed18ca82860d452513fa102fb93d.001.2,2026-12-25T16:48:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.57b514d09dcce4f888d21988360abf9fbe1471ff.001.1,2026-12-25T07:43:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.a9dc5ffe18c753f90fb88377b00083989e73161f.001.1,2026-12-25T06:30:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.14711b0870703f069860b6337a1ecca5a25b080d.001.1,2026-12-25T03:54:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e3dbd0c136a5f61f0c7cbe2c6eb1cd3321e859be.001.1,2026-12-24T22:01:00-04:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.99aafe94931a603efa05f189c0119565d66238d6.001.1,2026-12-24T17:19:00-04:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "CFY"
+                    ]
+                }
+            }
+        }
+    ],
+    "title": "Current watches, warnings, and advisories for Mayaguez and Vicinity (PRZ010) PR",
+    "updated": "2026-12-26T13:58:26+00:00"
+}
