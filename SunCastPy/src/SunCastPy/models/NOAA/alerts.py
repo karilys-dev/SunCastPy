@@ -37,6 +37,12 @@ class Alerts:
     alerts: list[AlertsProperties] = field(default_factory=list)
     title: str = "Current watches, warnings, and advisories"
 
+    def __post_init__(self):
+        self.alerts = [
+            AlertsProperties(**d.get("properties", {})) if isinstance(d, dict) else d
+            for d in self.alerts
+        ]
+
 
 def get_alerts(zone: str) -> Alerts:
     """Extract the list of alerts associated with the zone
@@ -48,5 +54,4 @@ def get_alerts(zone: str) -> Alerts:
         list[Alerts]: List of alerts
     """
     response: dict = get_request(f"https://api.weather.gov/alerts/active/zone/{zone}")
-    data = response.get("features", [])
-    return Alerts(alerts=[AlertsProperties(**d.get("properties", [])) for d in data])
+    return Alerts(alerts=response.get("features", []))
