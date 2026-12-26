@@ -52,15 +52,16 @@ class LocalForecast:
             self.location = verify_list_options(city, list(SJU_ZONES))
             _periods = SJU_ZONES[city]["url"]
             self.zone = SJU_ZONES[city]["forecastZone"].split("/")[-1]
-            self.alerts = get_alerts(self.zone)
         elif latitude is not None and longitude is not None:
             _details = get_api_details(latitude=latitude, longitude=longitude)
             self.location = get_forecast_location_name(
                 get_hourly_forecast_zone_url(_details)
             )
             _periods = get_hourly_forecast_url(_details)
+            self.zone = _details["properties"]["forecastZone"].split("/")[-1]
         else:
             raise ValueError("Missing city or latitude and longitude")
+        self.alerts = get_alerts(self.zone)
         self.periods = get_request(_periods)["properties"]["periods"]
         self.forecast: list[Forecast] = [Forecast(**p) for p in self.periods]
         self.forecast = self.limit_forecast(limit=limit)
