@@ -32,8 +32,8 @@ def render_index(locations: list[dict]) -> str:
 def render_html(
     grouped_data: dict[str, list[Forecast]],
     location: str,
-    alerts: Alerts,
     template: str,
+    alerts: Alerts = Alerts([]),
     show_api_controls=False,
 ) -> str:
     """Create html page using the jinja2 template and data
