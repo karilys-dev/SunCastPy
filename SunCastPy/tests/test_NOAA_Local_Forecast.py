@@ -151,21 +151,27 @@ class Test_Forecast:
 
 
 class Test_Report:
-    @pytest.mark.parametrize("test_name", ("date", "forecast", None))
+    @pytest.mark.parametrize(
+        ("test_name", "alert"),
+        itertools.product(("date", "forecast", None), (None, "alert")),
+    )
     def test_console_group_by(
-        self, test_data, caplog, expected_data_group_by_console, test_name
+        self, test_data, caplog, expected_data_group_by_console, test_name, alert
     ):
         def normalize_output(text: str) -> str:
             return re.sub(r"[\n\t]", "", re.sub(r"\s+", " ", text)).strip()
 
+        expected = expected_data_group_by_console[test_name].splitlines()
         # Generate test console output
         data: LocalForecast = test_data["summarized"]["LocalForecast"]
         data.forecast = data.limit_forecast(limit=3)
+        if alert:
+            data.alerts = test_data["summary_alert"]
+            expected += expected_data_group_by_console["Alerts"].splitlines()
         with caplog.at_level(logging.INFO):
             report_forecast(data, group_by=test_name)
 
         # Convert values to lists to compare
-        expected = expected_data_group_by_console[test_name].splitlines()
         console = caplog.text.splitlines("\n")
 
         # Test the values
