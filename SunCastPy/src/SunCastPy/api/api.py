@@ -95,7 +95,7 @@ def forecast_zone(
     """
 
     try:
-        return zone_report(zone_name, summarize, limit)
+        return zone_report(zone_name, summarize, limit)[0]
 
     except Exception as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
