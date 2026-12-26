@@ -49,7 +49,7 @@
         {% endfor %}
         {% if alerts.alerts | default(false) %}
             <div class="day">
-                <h3>Current watches, warnings, and advisories</h3>
+                <h3>{{ alerts.title }}</h3>
                 <ul>
                     {% for alert in alerts.alerts %}
                         <li>{{ alert }}</li>
